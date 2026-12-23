@@ -370,52 +370,83 @@
           </p>
         </div>
 
-        <div class="video-grid">
-          <button class="video-card video-featured" type="button" data-video-id="hrPDWBNylc8" data-video-title="Raw Reel vs Edited — Demo Edit">
-            <div class="video-thumb">
+        <div class="video-showcase">
+          <!-- Featured Before/After Demo (synced live with InMotion Studio) -->
+          <button class="video-card video-featured" id="heroDemoCard" type="button" data-video-id="hrPDWBNylc8" data-video-title="Raw Reel vs Edited Reel — Demo Edit">
+            <div class="video-thumb video-thumb-vertical">
               <img src="https://i.ytimg.com/vi/hrPDWBNylc8/maxresdefault.jpg" alt="Raw Reel vs Edited before and after demo" loading="lazy" />
               <span class="video-pill">Before / After Demo</span>
               <span class="play-btn" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
-              <h3>Raw Reel vs Edited — Demo Edit</h3>
-              <p>Side-by-side talking-head transformation: tight pacing, visual hooks, motion accents, and sound design.</p>
+              <span class="video-kicker">LIVE SYNC · INMOTION STUDIO</span>
+              <h3 id="heroDemoTitle">Raw Reel vs Edited Reel — Demo Edit</h3>
+              <p id="heroDemoCaption">Raw vs edited talking-head demo — pacing, motion graphics, visual hooks, and sound design.</p>
+              <span class="video-cta-inline">Watch Demo ▶</span>
             </div>
           </button>
 
-          <button class="video-card" type="button" data-video-id="1bbz7Kcvbd8" data-video-title="B11_Recaps — Story Short Cut">
-            <div class="video-thumb">
-              <img src="https://i.ytimg.com/vi/1bbz7Kcvbd8/maxresdefault.jpg" alt="B11_Recaps short-form edit sample" loading="lazy" />
-              <span class="video-pill">Short-Form</span>
-              <span class="play-btn" aria-hidden="true">▶</span>
+          <!-- Vertical Shorts Carousel (synced live with InMotion Studio Admin order) -->
+          <div class="shorts-carousel-head">
+            <div>
+              <p class="shorts-kicker">SHORT-FORM &amp; MOTION CUTS (9:16)</p>
+              <span class="shorts-count" id="shortsCount">03 cuts · synced with InMotion Studio</span>
             </div>
-            <div class="video-meta">
-              <h3>B11_Recaps — Narrative Cut</h3>
-              <p>Fast-paced English recap editing built for mobile retention.</p>
+            <div class="carousel-controls" id="shortsControls" hidden>
+              <button type="button" class="carousel-btn" id="shortsPrev" aria-label="Scroll cuts left">←</button>
+              <button type="button" class="carousel-btn" id="shortsNext" aria-label="Scroll cuts right">→</button>
             </div>
-          </button>
+          </div>
 
-          <button class="video-card" type="button" data-video-id="7bILQ8GWWZg" data-video-title="B11_Recaps — High-Paced Short">
-            <div class="video-thumb">
-              <img src="https://i.ytimg.com/vi/7bILQ8GWWZg/maxresdefault.jpg" alt="B11_Recaps high-paced short edit" loading="lazy" />
-              <span class="video-pill">Short-Form</span>
-              <span class="play-btn" aria-hidden="true">▶</span>
-            </div>
-            <div class="video-meta">
-              <h3>B11_Recaps — Visual Pacing</h3>
-              <p>Tight cuts, dynamic framing, and punchy storytelling.</p>
-            </div>
-          </button>
+          <div class="shorts-track" id="shortsTrack" aria-label="Short-form video cuts">
+            <button class="video-card short-card" type="button" data-video-id="7bILQ8GWWZg" data-video-title="Spider-Man vs 60 Villains">
+              <div class="video-thumb video-thumb-vertical">
+                <img src="https://i.ytimg.com/vi/7bILQ8GWWZg/maxresdefault.jpg" alt="Spider-Man vs 60 Villains" loading="lazy" />
+                <span class="video-pill">01</span>
+                <span class="play-btn" aria-hidden="true">▶</span>
+              </div>
+              <div class="video-meta">
+                <h3>Spider-Man vs 60 Villains</h3>
+                <p>Short-form · Hook &amp; pacing</p>
+              </div>
+            </button>
 
-          <button class="video-card" type="button" data-video-id="cdIUPYfpA_c" data-video-title="B11_Recaps — Finale Edit">
-            <div class="video-thumb">
-              <img src="https://i.ytimg.com/vi/cdIUPYfpA_c/maxresdefault.jpg" alt="B11_Recaps finale short edit" loading="lazy" />
-              <span class="video-pill">Short-Form</span>
+            <button class="video-card short-card" type="button" data-video-id="1bbz7Kcvbd8" data-video-title="Doctor Doom's Sacrifice">
+              <div class="video-thumb video-thumb-vertical">
+                <img src="https://i.ytimg.com/vi/1bbz7Kcvbd8/maxresdefault.jpg" alt="Doctor Doom's Sacrifice" loading="lazy" />
+                <span class="video-pill">02</span>
+                <span class="play-btn" aria-hidden="true">▶</span>
+              </div>
+              <div class="video-meta">
+                <h3>Doctor Doom's Sacrifice</h3>
+                <p>Short-form · Story retention</p>
+              </div>
+            </button>
+
+            <button class="video-card short-card" type="button" data-video-id="cdIUPYfpA_c" data-video-title="Storm vs Vulcan: Mars Finale">
+              <div class="video-thumb video-thumb-vertical">
+                <img src="https://i.ytimg.com/vi/cdIUPYfpA_c/maxresdefault.jpg" alt="Storm vs Vulcan: Mars Finale" loading="lazy" />
+                <span class="video-pill">03</span>
+                <span class="play-btn" aria-hidden="true">▶</span>
+              </div>
+              <div class="video-meta">
+                <h3>Storm vs Vulcan: Mars Finale</h3>
+                <p>Short-form · Sound &amp; motion</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Long-Form 16:9 Sample (synced live with InMotion Studio) -->
+          <button class="video-card video-longform" id="longFormCard" type="button" data-video-id="c2y0CdNNAGA" data-video-title="Long-Form YouTube Sample">
+            <div class="video-thumb video-thumb-wide">
+              <img src="https://i.ytimg.com/vi/c2y0CdNNAGA/maxresdefault.jpg" alt="Long-Form YouTube Sample" loading="lazy" />
+              <span class="video-pill" id="longFormPill">Long-Form · 16:9</span>
               <span class="play-btn" aria-hidden="true">▶</span>
             </div>
             <div class="video-meta">
-              <h3>B11_Recaps — Finale Edit</h3>
-              <p>Consistent visual rhythm produced with my custom pipeline.</p>
+              <span class="video-kicker">LONG-FORM YOUTUBE</span>
+              <h3 id="longFormTitle">Long-Form YouTube Sample</h3>
+              <p id="longFormDesc">Portuguese audio — watch for pacing, B-roll rhythm, and visual retention cuts used on 10–15 min uploads.</p>
             </div>
           </button>
         </div>
