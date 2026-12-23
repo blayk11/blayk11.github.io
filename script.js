@@ -285,8 +285,153 @@ async function syncInMotionVideos() {
         updateLongFormButtons();
       }
     }
+
+    // 4. Dynamic Channels Strip (auto-dedupes unique YouTube channels across all featured videos)
+    const allVideoIds = [
+      cfg.heroVideoId,
+      ...(Array.isArray(cfg.shortsSamples) ? cfg.shortsSamples.map((s) => s?.id) : []),
+      ...(Array.isArray(cfg.longFormSamples) ? cfg.longFormSamples.map((l) => l?.id) : [cfg.longFormVideoId]),
+    ]
+      .filter((id) => typeof id === 'string' && id.trim().length > 0)
+      .map((id) => id.trim());
+
+    const uniqueVideoIds = [...new Set(allVideoIds)];
+    if (uniqueVideoIds.length > 0) {
+      syncDynamicChannels(uniqueVideoIds);
+    }
   } catch {
     // Keep instant static fallback if network/Supabase is unreachable
+  }
+}
+
+async function syncDynamicChannels(videoIds) {
+  const wrap = document.getElementById('channelsWrap');
+  const track = document.getElementById('channelsTrack');
+  if (!wrap || !track) return;
+
+  const results = await Promise.allSettled(
+    videoIds.map((id) =>
+      fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(id)}&format=json`)
+        .then((r) => (r.ok ? r.json() : null))
+    )
+  );
+
+  const channelMap = new Map();
+  results.forEach((res) => {
+    if (res.status !== 'fulfilled' || !res.value || !res.value.author_url) return;
+    const url = res.value.author_url.replace(/\/+$/, '');
+    const key = url.toLowerCase();
+    const existing = channelMap.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      channelMap.set(key, {
+        name: res.value.author_name || 'YouTube Channel',
+        url,
+        count: 1,
+      });
+    }
+  });
+
+  if (channelMap.size === 0) return;
+
+  const isPt = document.documentElement.lang === 'pt-BR';
+  const cardsData = [];
+
+  channelMap.forEach((ch) => {
+    const lowerUrl = ch.url.toLowerCase();
+    const handle = ch.url.replace(/^https?:\/\/(www\.)?/, '');
+    const cutsText =
+      ch.count === 1
+        ? (isPt ? '1 vídeo no portfólio' : '1 featured cut')
+        : (isPt ? `${ch.count} vídeos no portfólio` : `${ch.count} featured cuts`);
+
+    if (lowerUrl.includes('@b11recaps')) {
+      cardsData.push({
+        badge: isPt ? `CANAL PRÓPRIO · ${cutsText.toUpperCase()}` : `OWN CHANNEL · ${cutsText.toUpperCase()}`,
+        title: ch.name,
+        desc: isPt
+          ? 'Canal de YouTube Shorts em inglês criado para testar ganchos, ritmo visual e publicação diária em alto volume.'
+          : 'English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing.',
+        href: ch.url,
+        linkLabel: `${handle} ↗`,
+        accent: false,
+      });
+    } else if (lowerUrl.includes('@nsouti')) {
+      cardsData.push({
+        badge: isPt ? `CANAL PRÓPRIO · ${cutsText.toUpperCase()}` : `OWN CHANNEL · ${cutsText.toUpperCase()}`,
+        title: ch.name,
+        desc: isPt
+          ? 'Canal de tecnologia e IA em português focado em workflows práticos, ferramentas criativas e automações.'
+          : 'Tech and AI channel in Portuguese focused on practical workflows, creative tools, and automation experiments.',
+        href: ch.url,
+        linkLabel: `${handle} ↗`,
+        accent: false,
+      });
+    } else {
+      cardsData.push({
+        badge: isPt ? `CANAL EDITADO · ${cutsText.toUpperCase()}` : `FEATURED CHANNEL · ${cutsText.toUpperCase()}`,
+        title: ch.name,
+        desc: isPt
+          ? `Edição e ritmo visual produzidos para ${ch.name} (${cutsText}).`
+          : `Editing and visual pacing produced for ${ch.name} (${cutsText}).`,
+        href: ch.url,
+        linkLabel: `${handle} ↗`,
+        accent: false,
+      });
+    }
+  });
+
+  // Always include InMotion Studio card
+  cardsData.push({
+    badge: isPt ? 'VÍDEO & MOTION GRAPHICS' : 'VIDEO & MOTION EDITING',
+    title: 'InMotion Studio',
+    desc: isPt
+      ? 'Site dedicado à edição de vídeo e motion graphics assíncrona — envie o bruto e receba pronto em 12h ou 24h.'
+      : 'Dedicated async video editing and motion graphics site — drop raw clips and get finished cuts back in 12h or 24h.',
+    href: 'https://inmotionstudio.netlify.app/',
+    linkLabel: isPt ? 'Acessar inmotionstudio.netlify.app ↗' : 'Visit inmotionstudio.netlify.app ↗',
+    accent: true,
+  });
+
+  const buildCardEl = (item) => {
+    const card = document.createElement('div');
+    card.className = item.accent ? 'channel-card channel-card-accent' : 'channel-card';
+
+    const head = document.createElement('div');
+    head.className = 'channel-head';
+    const badge = document.createElement('span');
+    badge.className = 'channel-badge';
+    badge.textContent = item.badge;
+    const h3 = document.createElement('h3');
+    h3.textContent = item.title;
+    head.append(badge, h3);
+
+    const p = document.createElement('p');
+    p.textContent = item.desc;
+
+    const a = document.createElement('a');
+    a.className = 'channel-link';
+    a.href = item.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = item.linkLabel;
+
+    card.append(head, p, a);
+    return card;
+  };
+
+  track.innerHTML = '';
+  const shouldMarquee = cardsData.length > 3;
+
+  if (shouldMarquee) {
+    // Duplicate track once for seamless 0% -> -50% infinite loop
+    [...cardsData, ...cardsData].forEach((item) => track.appendChild(buildCardEl(item)));
+    wrap.classList.add('is-marquee');
+    wrap.style.setProperty('--marquee-duration', `${Math.max(28, cardsData.length * 7)}s`);
+  } else {
+    cardsData.forEach((item) => track.appendChild(buildCardEl(item)));
+    wrap.classList.remove('is-marquee');
   }
 }
 

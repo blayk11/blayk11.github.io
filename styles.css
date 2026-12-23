@@ -845,11 +845,60 @@ h2 {
   color: var(--muted);
 }
 
-/* Channels */
+/* Channels + Auto Slow Infinite Marquee (when > 3 channels) */
+.channels-marquee-wrap {
+  position: relative;
+}
+
 .channels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.channels-marquee-wrap.is-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.channels-marquee-wrap.is-marquee .channels-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  width: max-content;
+  animation: channelsPan var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.channels-marquee-wrap.is-marquee:hover .channels-grid,
+.channels-marquee-wrap.is-marquee:focus-within .channels-grid {
+  animation-play-state: paused;
+}
+
+.channels-marquee-wrap.is-marquee .channel-card {
+  width: 330px;
+  flex: 0 0 330px;
+}
+
+@keyframes channelsPan {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .channels-marquee-wrap.is-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .channels-marquee-wrap.is-marquee .channels-grid {
+    animation: none;
+  }
 }
 
 .channel-card {
