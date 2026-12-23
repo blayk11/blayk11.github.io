@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none">
+  <rect width="1200" height="320" rx="16" fill="#0B0B0C"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.25" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <!-- Geometric InMotion circles motif on the right -->
+  <circle cx="965" cy="160" r="108" fill="#FFFFFF"/>
+  <path d="M1045 66A108 108 0 0 1 1045 254" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="14" stroke-linecap="round"/>
+  <path d="M1098 84A92 92 0 0 1 1098 236" stroke="#FFA896" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="965" cy="160" r="142" stroke="rgba(255,168,150,0.18)" stroke-width="1.5"/>
+
+  <!-- Top eyebrow -->
+  <circle cx="64" cy="68" r="5" fill="#FFA896"/>
+  <text x="80" y="73" fill="#A0A0A6" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="2.2">INMOTION STUDIO  ·  BY CÉSAR  ·  BRAZIL (UTC-3)  ·  FULL US OVERLAP</text>
+
+  <!-- Main Display Headline -->
+  <text x="58" y="148" fill="#FFFFFF" font-family="Montserrat, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5">CÉSAR NASCIMENTO</text>
+  <text x="60" y="196" fill="#FFA896" font-family="Montserrat, Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.3">Video Editing &amp; Conversion-Focused Landing Pages</text>
+
+  <!-- Bottom metric strip -->
+  <line x1="60" y1="232" x2="780" y2="232" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="60" y="266" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">12H</text>
+  <text x="100" y="266" fill="#A0A0A6" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="14">Reels &amp; Shorts</text>
+
+  <text x="235" y="266" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">24H</text>
+  <text x="275" y="266" fill="#A0A0A6" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="14">Long-Form YouTube</text>
+
+  <text x="445" y="266" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700">4–8 / DAY</text>
+  <text x="532" y="266" fill="#A0A0A6" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="14">AI-Accelerated Shorts</text>
+</svg>
