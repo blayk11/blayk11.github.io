@@ -297,14 +297,179 @@ const copyBtn = document.getElementById('copyEmailBtn');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
     const email = copyBtn.dataset.email;
+    const isPt = document.documentElement.lang === 'pt-BR';
     try {
       await navigator.clipboard.writeText(email);
-      copyBtn.textContent = 'Copied';
+      copyBtn.textContent = isPt ? 'Copiado' : 'Copied';
       setTimeout(() => {
-        copyBtn.textContent = 'Copy';
+        copyBtn.textContent = isPt ? 'Copiar' : 'Copy';
       }, 1800);
     } catch {
       window.location.href = `mailto:${email}`;
     }
   });
 }
+
+// Discreet EN | PT language switcher (EN default)
+const I18N = {
+  en: {
+    nav_work: 'Work',
+    nav_video: 'Video',
+    nav_services: 'Services',
+    nav_contact: 'Contact',
+    nav_cta: 'Get in Touch',
+    hero_eyebrow: 'BRAZIL (UTC-3) · FULL US TIMEZONE OVERLAP',
+    hero_h1: 'Video editing &amp; landing pages <span class="accent-text">built to sell.</span>',
+    hero_sub: 'I\'m <strong>César Nascimento</strong>, founder of InMotion Studio. I edit short-form and long-form video with an AI-accelerated workflow — and design fast, clean landing pages that turn attention into action.',
+    hero_cta_email: 'Email Me',
+    hero_cta_work: 'Explore Work',
+    hero_cta_video: 'Video & Motion Site',
+    m1: 'Reels & Shorts turnaround',
+    m2: 'Long-form YouTube cut',
+    m3_val: '4–8 / DAY',
+    m3: 'Daily Shorts capacity',
+    m4_val: '2 YRS',
+    m4: 'Short & long-form editing',
+    card_role: 'Founder · <span class="accent-text">InMotion Studio</span>',
+    card_status: 'Available',
+    f1_k: 'Focus',
+    f1_v: 'Design, Landing Pages & Video',
+    f2_k: 'Timezone',
+    f2_v: 'UTC-3 (US-friendly hours)',
+    f3_k: 'Workflow',
+    f3_v: 'Custom AI pipeline for speed',
+    f4_k: 'Personal IG',
+    s1_kicker: '01 / SELECTED WEB WORK',
+    s1_h2: 'Landing pages, brand sites & interactive tools.',
+    flt_all: 'All',
+    flt_landing: 'Landing Pages',
+    flt_brand: 'Brand & Studio',
+    flt_product: 'Web Apps & Tools',
+    s2_kicker: '02 / VIDEO EDITING & CHANNELS',
+    s2_h2: 'Built for pacing, retention, and daily scale.',
+    s2_desc: 'Two years editing short-form and long-form across niches, powered by a custom AI-assisted production workflow that keeps quality consistent at high volume.',
+    ch1_badge: 'OWN CHANNEL · ENGLISH',
+    ch1_desc: 'English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing with an AI-assisted workflow.',
+    ch2_badge: 'OWN CHANNEL · PORTUGUESE',
+    ch2_desc: 'Tech and AI channel in Portuguese focused on practical workflows, creative tools, and automation experiments.',
+    ch3_badge: 'VIDEO & MOTION EDITING',
+    ch3_desc: 'Dedicated async video editing and motion graphics site for creators, founders, and agencies — drop raw clips and get finished cuts back in 12h or 24h.',
+    ch3_link: 'Visit inmotionstudio.netlify.app ↗',
+    s3_kicker: '03 / SERVICES & SPEED',
+    s3_h2: 'Fast turnaround. Consistent output. Zero fluff.',
+    sv1_t: '12H TURNAROUND',
+    sv1_h: 'Short-Form Video',
+    sv1_p: 'Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, motion accents, and sound design delivered in 12 hours.',
+    sv2_t: '24H TURNAROUND',
+    sv2_h: 'Long-Form Video',
+    sv2_p: 'Full YouTube videos edited for retention, structure, and clean visual polish — turned around in 24 hours without endless back-and-forth.',
+    sv3_t: '4–8 SHORTS / DAY',
+    sv3_h: 'High-Volume Production',
+    sv3_p: 'Custom AI-accelerated workflow built to deliver 4 to 8 Shorts per day for a single client while keeping brand look and pacing consistent.',
+    sv4_t: 'DESIGN + BUILD',
+    sv4_h: 'Landing Pages & Sites',
+    sv4_p: 'Fast, responsive marketing pages, studio portfolios, and custom interactive web tools designed to make your offer clear and easy to buy.',
+    s4_kicker: '04 / CONTACT',
+    s4_h2: 'Need sharper video edits or a landing page that converts?',
+    s4_p: 'Based in Brazil (UTC-3) with full US timezone overlap. Reach out directly by email or Instagram — fast replies, clear scope, no wasted meetings.',
+    copy_btn: 'Copy',
+    c_video_lbl: 'VIDEO & MOTION EDITING',
+  },
+  pt: {
+    nav_work: 'Trabalhos',
+    nav_video: 'Vídeos',
+    nav_services: 'Serviços',
+    nav_contact: 'Contato',
+    nav_cta: 'Falar Comigo',
+    hero_eyebrow: 'BRASIL (UTC-3) · HORÁRIO COMPATÍVEL COM EUA E EUROPA',
+    hero_h1: 'Edição de vídeo &amp; landing pages <span class="accent-text">feitas para vender.</span>',
+    hero_sub: 'Sou <strong>César Nascimento</strong>, fundador da InMotion Studio. Edito vídeos curtos e longos com workflow próprio acelerado por IA — e crio landing pages rápidas e limpas que transformam atenção em vendas.',
+    hero_cta_email: 'Enviar E-mail',
+    hero_cta_work: 'Ver Trabalhos',
+    hero_cta_video: 'Site de Vídeo & Motion',
+    m1: 'Entrega de Reels e Shorts',
+    m2: 'Vídeo longo para YouTube',
+    m3_val: '4–8 / DIA',
+    m3: 'Capacidade diária de Shorts',
+    m4_val: '2 ANOS',
+    m4: 'Editando curto e longo',
+    card_role: 'Fundador · <span class="accent-text">InMotion Studio</span>',
+    card_status: 'Disponível',
+    f1_k: 'Foco',
+    f1_v: 'Design, Landing Pages & Vídeo',
+    f2_k: 'Fuso',
+    f2_v: 'UTC-3 (Full overlap EUA)',
+    f3_k: 'Workflow',
+    f3_v: 'Motor próprio com IA',
+    f4_k: 'IG Pessoal',
+    s1_kicker: '01 / TRABALHOS WEB SELECIONADOS',
+    s1_h2: 'Landing pages, sites de marca & ferramentas interativas.',
+    flt_all: 'Todos',
+    flt_landing: 'Landing Pages',
+    flt_brand: 'Marca & Estúdio',
+    flt_product: 'Web Apps & Ferramentas',
+    s2_kicker: '02 / EDIÇÃO DE VÍDEO & CANAIS',
+    s2_h2: 'Ritmo, retenção e escala diária sem perder qualidade.',
+    s2_desc: 'Dois anos editando formato curto e longo em qualquer nicho, com workflow próprio assistido por IA para manter velocidade, volume e consistência visual.',
+    ch1_badge: 'CANAL PRÓPRIO · INGLÊS',
+    ch1_desc: 'Canal de YouTube Shorts em inglês criado para testar ganchos, ritmo visual e publicação diária em alto volume com workflow assistido por IA.',
+    ch2_badge: 'CANAL PRÓPRIO · PORTUGUÊS',
+    ch2_desc: 'Canal de tecnologia e IA em português focado em workflows práticos, ferramentas criativas e automações.',
+    ch3_badge: 'VÍDEO & MOTION GRAPHICS',
+    ch3_desc: 'Site dedicado à edição de vídeo e motion graphics assíncrona para criadores, founders e agências — envie o bruto e receba pronto em 12h ou 24h.',
+    ch3_link: 'Acessar inmotionstudio.netlify.app ↗',
+    s3_kicker: '03 / SERVIÇOS & VELOCIDADE',
+    s3_h2: 'Entrega rápida. Consistência visual. Sem enrolação.',
+    sv1_t: 'ENTREGA EM 12H',
+    sv1_h: 'Vídeos Curtos',
+    sv1_p: 'Reels, TikToks e YouTube Shorts para qualquer nicho — gancho forte, legendas limpas, motion graphics e sound design entregues em 12 horas.',
+    sv2_t: 'ENTREGA EM 24H',
+    sv2_h: 'Vídeos Longos',
+    sv2_p: 'Vídeos completos para YouTube editados para retenção, narrativa e acabamento visual limpo — entregues em 24 horas sem reuniões infinitas.',
+    sv3_t: '4–8 SHORTS / DIA',
+    sv3_h: 'Produção em Alto Volume',
+    sv3_p: 'Workflow próprio acelerado por IA capaz de entregar de 4 a 8 Shorts por dia para um mesmo cliente mantendo identidade e ritmo consistentes.',
+    sv4_t: 'DESIGN + CÓDIGO',
+    sv4_h: 'Landing Pages & Sites',
+    sv4_p: 'Páginas de vendas rápidas e responsivas, sites de estúdio e web apps sob medida desenhados para deixar sua oferta clara e fácil de comprar.',
+    s4_kicker: '04 / CONTATO',
+    s4_h2: 'Precisa de edições mais fortes ou uma landing page que converte?',
+    s4_p: 'Baseado no Brasil (UTC-3) com disponibilidade total no horário comercial dos EUA. Chame direto por e-mail ou Instagram — resposta rápida e escopo claro.',
+    copy_btn: 'Copiar',
+    c_video_lbl: 'VÍDEO & MOTION GRAPHICS',
+  },
+};
+
+function applyLanguage(lang) {
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+
+  try {
+    localStorage.setItem('blayk11_lang', lang);
+  } catch {}
+}
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+});
+
+try {
+  const savedLang = localStorage.getItem('blayk11_lang');
+  if (savedLang === 'pt') applyLanguage('pt');
+} catch {}

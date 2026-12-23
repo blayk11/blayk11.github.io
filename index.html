@@ -41,15 +41,26 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#video">Video</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
+        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#video" data-i18n="nav_video">Video</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
 
-      <a href="#contact" class="btn btn-accent btn-sm">Get in Touch <span aria-hidden="true">↗</span></a>
+      <a href="#contact" class="btn btn-accent btn-sm"><span data-i18n="nav_cta">Get in Touch</span> <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+
+  <!-- Fixed/Sticky Language Toggle Pill (EN default | PT) -->
+  <div class="lang-dock">
+    <div class="container">
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </div>
 
   <main id="top">
     <!-- Hero Section -->
@@ -58,42 +69,42 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            <span>BRAZIL (UTC-3) · FULL US TIMEZONE OVERLAP</span>
+            <span data-i18n="hero_eyebrow">BRAZIL (UTC-3) · FULL US TIMEZONE OVERLAP</span>
           </div>
-          <h1>
+          <h1 data-i18n-html="hero_h1">
             Video editing &amp; landing pages <span class="accent-text">built to sell.</span>
           </h1>
-          <p class="hero-sub">
+          <p class="hero-sub" data-i18n-html="hero_sub">
             I'm <strong>César Nascimento</strong>, founder of InMotion Studio. I edit short-form and long-form video with an AI-accelerated workflow — and design fast, clean landing pages that turn attention into action.
           </p>
           <div class="hero-actions">
             <a href="mailto:c.inmotion.design@gmail.com" class="btn btn-accent">
-              Email Me <span aria-hidden="true">↗</span>
+              <span data-i18n="hero_cta_email">Email Me</span> <span aria-hidden="true">↗</span>
             </a>
             <a href="#work" class="btn btn-ghost">
-              Explore Work <span aria-hidden="true">↓</span>
+              <span data-i18n="hero_cta_work">Explore Work</span> <span aria-hidden="true">↓</span>
             </a>
             <a href="https://inmotionstudio.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn btn-text">
-              Video &amp; Motion Site <span aria-hidden="true">↗</span>
+              <span data-i18n="hero_cta_video">Video &amp; Motion Site</span> <span aria-hidden="true">↗</span>
             </a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric">
               <span class="metric-val">12H</span>
-              <span class="metric-lbl">Reels &amp; Shorts turnaround</span>
+              <span class="metric-lbl" data-i18n="m1">Reels &amp; Shorts turnaround</span>
             </div>
             <div class="metric">
               <span class="metric-val">24H</span>
-              <span class="metric-lbl">Long-form YouTube cut</span>
+              <span class="metric-lbl" data-i18n="m2">Long-form YouTube cut</span>
             </div>
             <div class="metric">
-              <span class="metric-val">4–8 / DAY</span>
-              <span class="metric-lbl">Daily Shorts capacity</span>
+              <span class="metric-val" data-i18n="m3_val">4–8 / DAY</span>
+              <span class="metric-lbl" data-i18n="m3">Daily Shorts capacity</span>
             </div>
             <div class="metric">
-              <span class="metric-val">2 YRS</span>
-              <span class="metric-lbl">Short &amp; long-form editing</span>
+              <span class="metric-val" data-i18n="m4_val">2 YRS</span>
+              <span class="metric-lbl" data-i18n="m4">Short &amp; long-form editing</span>
             </div>
           </div>
         </div>
@@ -112,15 +123,15 @@
             <div class="hero-card-top">
               <div>
                 <p class="hero-card-name">César Nascimento</p>
-                <p class="hero-card-role">Founder · <span class="accent-text">InMotion Studio</span></p>
+                <p class="hero-card-role" data-i18n-html="card_role">Founder · <span class="accent-text">InMotion Studio</span></p>
               </div>
-              <span class="status-pill">Available</span>
+              <span class="status-pill" data-i18n="card_status">Available</span>
             </div>
             <ul class="hero-card-facts">
-              <li><span>Focus</span><strong>Design, Landing Pages &amp; Video</strong></li>
-              <li><span>Timezone</span><strong>UTC-3 (US-friendly hours)</strong></li>
-              <li><span>Workflow</span><strong>Custom AI pipeline for speed</strong></li>
-              <li><span>Personal IG</span><strong><a href="https://instagram.com/blayk11" target="_blank" rel="noopener noreferrer" class="accent-text">@blayk11 ↗</a></strong></li>
+              <li><span data-i18n="f1_k">Focus</span><strong data-i18n="f1_v">Design, Landing Pages &amp; Video</strong></li>
+              <li><span data-i18n="f2_k">Timezone</span><strong data-i18n="f2_v">UTC-3 (US-friendly hours)</strong></li>
+              <li><span data-i18n="f3_k">Workflow</span><strong data-i18n="f3_v">Custom AI pipeline for speed</strong></li>
+              <li><span data-i18n="f4_k">Personal IG</span><strong><a href="https://instagram.com/blayk11" target="_blank" rel="noopener noreferrer" class="accent-text">@blayk11 ↗</a></strong></li>
             </ul>
           </div>
         </aside>
@@ -132,14 +143,14 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">01 / SELECTED WEB WORK</p>
-            <h2>Landing pages, brand sites &amp; interactive tools.</h2>
+            <p class="section-kicker" data-i18n="s1_kicker">01 / SELECTED WEB WORK</p>
+            <h2 data-i18n="s1_h2">Landing pages, brand sites &amp; interactive tools.</h2>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="count">14</span></button>
-            <button class="filter-btn" data-filter="landing" role="tab" aria-selected="false">Landing Pages</button>
-            <button class="filter-btn" data-filter="brand" role="tab" aria-selected="false">Brand &amp; Studio</button>
-            <button class="filter-btn" data-filter="product" role="tab" aria-selected="false">Web Apps &amp; Tools</button>
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true"><span data-i18n="flt_all">All</span> <span class="count">14</span></button>
+            <button class="filter-btn" data-filter="landing" role="tab" aria-selected="false" data-i18n="flt_landing">Landing Pages</button>
+            <button class="filter-btn" data-filter="brand" role="tab" aria-selected="false" data-i18n="flt_brand">Brand &amp; Studio</button>
+            <button class="filter-btn" data-filter="product" role="tab" aria-selected="false" data-i18n="flt_product">Web Apps &amp; Tools</button>
           </div>
         </div>
 
@@ -348,10 +359,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">02 / VIDEO EDITING &amp; CHANNELS</p>
-            <h2>Built for pacing, retention, and daily scale.</h2>
+            <p class="section-kicker" data-i18n="s2_kicker">02 / VIDEO EDITING &amp; CHANNELS</p>
+            <h2 data-i18n="s2_h2">Built for pacing, retention, and daily scale.</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="s2_desc">
             Two years editing short-form and long-form across niches, powered by a custom AI-assisted production workflow that keeps quality consistent at high volume.
           </p>
         </div>
@@ -455,29 +466,29 @@
         <div class="channels-grid">
           <div class="channel-card">
             <div class="channel-head">
-              <span class="channel-badge">OWN CHANNEL · ENGLISH</span>
+              <span class="channel-badge" data-i18n="ch1_badge">OWN CHANNEL · ENGLISH</span>
               <h3>B11_Recaps</h3>
             </div>
-            <p>English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing with an AI-assisted workflow.</p>
+            <p data-i18n="ch1_desc">English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing with an AI-assisted workflow.</p>
             <a href="https://www.youtube.com/@B11Recaps" target="_blank" rel="noopener noreferrer" class="channel-link">youtube.com/@B11Recaps ↗</a>
           </div>
 
           <div class="channel-card">
             <div class="channel-head">
-              <span class="channel-badge">OWN CHANNEL · PORTUGUESE</span>
+              <span class="channel-badge" data-i18n="ch2_badge">OWN CHANNEL · PORTUGUESE</span>
               <h3>NSouTI</h3>
             </div>
-            <p>Tech and AI channel in Portuguese focused on practical workflows, creative tools, and automation experiments.</p>
+            <p data-i18n="ch2_desc">Tech and AI channel in Portuguese focused on practical workflows, creative tools, and automation experiments.</p>
             <a href="https://www.youtube.com/@nsouti" target="_blank" rel="noopener noreferrer" class="channel-link">youtube.com/@nsouti ↗</a>
           </div>
 
           <div class="channel-card channel-card-accent">
             <div class="channel-head">
-              <span class="channel-badge">VIDEO &amp; MOTION EDITING</span>
+              <span class="channel-badge" data-i18n="ch3_badge">VIDEO &amp; MOTION EDITING</span>
               <h3>InMotion Studio</h3>
             </div>
-            <p>Dedicated async video editing and motion graphics site for creators, founders, and agencies — drop raw clips and get finished cuts back in 12h or 24h.</p>
-            <a href="https://inmotionstudio.netlify.app/" target="_blank" rel="noopener noreferrer" class="channel-link">Visit inmotionstudio.netlify.app ↗</a>
+            <p data-i18n="ch3_desc">Dedicated async video editing and motion graphics site for creators, founders, and agencies — drop raw clips and get finished cuts back in 12h or 24h.</p>
+            <a href="https://inmotionstudio.netlify.app/" target="_blank" rel="noopener noreferrer" class="channel-link" data-i18n="ch3_link">Visit inmotionstudio.netlify.app ↗</a>
           </div>
         </div>
       </div>
@@ -488,34 +499,34 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">03 / SERVICES &amp; SPEED</p>
-            <h2>Fast turnaround. Consistent output. Zero fluff.</h2>
+            <p class="section-kicker" data-i18n="s3_kicker">03 / SERVICES &amp; SPEED</p>
+            <h2 data-i18n="s3_h2">Fast turnaround. Consistent output. Zero fluff.</h2>
           </div>
         </div>
 
         <div class="services-grid">
           <article class="service-card">
-            <span class="service-time">12H TURNAROUND</span>
-            <h3>Short-Form Video</h3>
-            <p>Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, motion accents, and sound design delivered in 12 hours.</p>
+            <span class="service-time" data-i18n="sv1_t">12H TURNAROUND</span>
+            <h3 data-i18n="sv1_h">Short-Form Video</h3>
+            <p data-i18n="sv1_p">Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, motion accents, and sound design delivered in 12 hours.</p>
           </article>
 
           <article class="service-card">
-            <span class="service-time">24H TURNAROUND</span>
-            <h3>Long-Form Video</h3>
-            <p>Full YouTube videos edited for retention, structure, and clean visual polish — turned around in 24 hours without endless back-and-forth.</p>
+            <span class="service-time" data-i18n="sv2_t">24H TURNAROUND</span>
+            <h3 data-i18n="sv2_h">Long-Form Video</h3>
+            <p data-i18n="sv2_p">Full YouTube videos edited for retention, structure, and clean visual polish — turned around in 24 hours without endless back-and-forth.</p>
           </article>
 
           <article class="service-card">
-            <span class="service-time">4–8 SHORTS / DAY</span>
-            <h3>High-Volume Production</h3>
-            <p>Custom AI-accelerated workflow built to deliver 4 to 8 Shorts per day for a single client while keeping brand look and pacing consistent.</p>
+            <span class="service-time" data-i18n="sv3_t">4–8 SHORTS / DAY</span>
+            <h3 data-i18n="sv3_h">High-Volume Production</h3>
+            <p data-i18n="sv3_p">Custom AI-accelerated workflow built to deliver 4 to 8 Shorts per day for a single client while keeping brand look and pacing consistent.</p>
           </article>
 
           <article class="service-card">
-            <span class="service-time">DESIGN + BUILD</span>
-            <h3>Landing Pages &amp; Sites</h3>
-            <p>Fast, responsive marketing pages, studio portfolios, and custom interactive web tools designed to make your offer clear and easy to buy.</p>
+            <span class="service-time" data-i18n="sv4_t">DESIGN + BUILD</span>
+            <h3 data-i18n="sv4_h">Landing Pages &amp; Sites</h3>
+            <p data-i18n="sv4_p">Fast, responsive marketing pages, studio portfolios, and custom interactive web tools designed to make your offer clear and easy to buy.</p>
           </article>
         </div>
       </div>
@@ -526,9 +537,9 @@
       <div class="container">
         <div class="contact-box">
           <div class="contact-copy">
-            <p class="section-kicker">04 / CONTACT</p>
-            <h2>Need sharper video edits or a landing page that converts?</h2>
-            <p>Based in Brazil (UTC-3) with full US timezone overlap. Reach out directly by email or Instagram — fast replies, clear scope, no wasted meetings.</p>
+            <p class="section-kicker" data-i18n="s4_kicker">04 / CONTACT</p>
+            <h2 data-i18n="s4_h2">Need sharper video edits or a landing page that converts?</h2>
+            <p data-i18n="s4_p">Based in Brazil (UTC-3) with full US timezone overlap. Reach out directly by email or Instagram — fast replies, clear scope, no wasted meetings.</p>
           </div>
 
           <div class="contact-links">
@@ -537,7 +548,7 @@
                 <span class="contact-label">EMAIL</span>
                 <span class="contact-value">c.inmotion.design@gmail.com</span>
               </a>
-              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="c.inmotion.design@gmail.com">Copy</button>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="c.inmotion.design@gmail.com" data-i18n="copy_btn">Copy</button>
             </div>
 
             <a href="https://instagram.com/c.inmotion.studio" target="_blank" rel="noopener noreferrer" class="contact-item">
@@ -546,7 +557,7 @@
             </a>
 
             <a href="https://inmotionstudio.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <span class="contact-label">VIDEO &amp; MOTION EDITING</span>
+              <span class="contact-label" data-i18n="c_video_lbl">VIDEO &amp; MOTION EDITING</span>
               <span class="contact-value">inmotionstudio.netlify.app ↗</span>
             </a>
           </div>
