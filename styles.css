@@ -705,6 +705,36 @@ h2 {
   scroll-snap-align: start;
 }
 
+.longform-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.longform-section[hidden] {
+  display: none;
+}
+
+.longform-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.longform-track::-webkit-scrollbar {
+  display: none;
+}
+
+.longform-card {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
 .video-pill {
   position: absolute;
   top: 12px;
@@ -1090,7 +1120,8 @@ h2 {
     display: none !important;
   }
 
-  .shorts-track {
+  .shorts-track,
+  .longform-track {
     margin: 0 -24px;
     padding: 0 24px 6px;
     scroll-padding-left: 24px;
@@ -1099,6 +1130,10 @@ h2 {
   .short-card {
     flex: 0 0 78vw;
     max-width: 290px;
+  }
+
+  .longform-card {
+    flex: 0 0 calc(100vw - 48px);
   }
 
   .contact-box {

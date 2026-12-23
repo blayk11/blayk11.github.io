@@ -436,19 +436,34 @@
             </button>
           </div>
 
-          <!-- Long-Form 16:9 Sample (synced live with InMotion Studio) -->
-          <button class="video-card video-longform" id="longFormCard" type="button" data-video-id="c2y0CdNNAGA" data-video-title="Long-Form YouTube Sample">
-            <div class="video-thumb video-thumb-wide">
-              <img src="https://i.ytimg.com/vi/c2y0CdNNAGA/maxresdefault.jpg" alt="Long-Form YouTube Sample" loading="lazy" />
-              <span class="video-pill" id="longFormPill">Long-Form · 16:9</span>
-              <span class="play-btn" aria-hidden="true">▶</span>
+          <!-- Long-Form YouTube Carousel (16:9, synced live with InMotion Studio) -->
+          <div class="longform-section" id="longFormSection">
+            <div class="shorts-carousel-head">
+              <div>
+                <p class="shorts-kicker">LONG-FORM YOUTUBE (16:9)</p>
+                <span class="shorts-count" id="longFormCount">01 video · synced live with InMotion Studio</span>
+              </div>
+              <div class="carousel-controls" id="longFormControls" hidden>
+                <button type="button" class="carousel-btn" id="longFormPrev" aria-label="Scroll YouTube videos left">←</button>
+                <button type="button" class="carousel-btn" id="longFormNext" aria-label="Scroll YouTube videos right">→</button>
+              </div>
             </div>
-            <div class="video-meta">
-              <span class="video-kicker">LONG-FORM YOUTUBE</span>
-              <h3 id="longFormTitle">Long-Form YouTube Sample</h3>
-              <p id="longFormDesc">Portuguese audio — watch for pacing, B-roll rhythm, and visual retention cuts used on 10–15 min uploads.</p>
+
+            <div class="longform-track" id="longFormTrack" aria-label="Long-form YouTube edits">
+              <button class="video-card video-longform longform-card" type="button" data-video-id="c2y0CdNNAGA" data-video-title="Long-Form YouTube Sample">
+                <div class="video-thumb video-thumb-wide">
+                  <img src="https://i.ytimg.com/vi/c2y0CdNNAGA/maxresdefault.jpg" alt="Long-Form YouTube Sample" loading="lazy" />
+                  <span class="video-pill">YouTube · 16:9</span>
+                  <span class="play-btn" aria-hidden="true">▶</span>
+                </div>
+                <div class="video-meta">
+                  <span class="video-kicker">LONG-FORM YOUTUBE · 01</span>
+                  <h3>Long-Form YouTube Sample</h3>
+                  <p>Portuguese audio — watch for pacing, B-roll rhythm, and visual retention cuts used on 10–15 min uploads.</p>
+                </div>
+              </button>
             </div>
-          </button>
+          </div>
         </div>
 
         <div class="channels-grid">

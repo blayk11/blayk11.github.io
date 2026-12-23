@@ -58,33 +58,46 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Shorts carousel navigation (desktop arrows + native touch swipe on mobile)
-const shortsTrack = document.getElementById('shortsTrack');
-const shortsControls = document.getElementById('shortsControls');
-const shortsPrev = document.getElementById('shortsPrev');
-const shortsNext = document.getElementById('shortsNext');
-
-function updateCarouselButtons() {
-  if (!shortsTrack || !shortsPrev || !shortsNext) return;
-  const maxScroll = shortsTrack.scrollWidth - shortsTrack.clientWidth;
-  shortsPrev.disabled = shortsTrack.scrollLeft <= 4;
-  shortsNext.disabled = maxScroll - shortsTrack.scrollLeft <= 4;
-}
-
-if (shortsTrack && shortsPrev && shortsNext) {
-  shortsTrack.addEventListener('scroll', updateCarouselButtons, { passive: true });
-  window.addEventListener('resize', updateCarouselButtons);
+// Shorts & Long-Form carousel navigation (desktop arrows + native touch swipe on mobile)
+function bindCarousel(trackEl, prevBtn, nextBtn, cardSelector) {
+  if (!trackEl || !prevBtn || !nextBtn) return () => {};
+  const update = () => {
+    const maxScroll = trackEl.scrollWidth - trackEl.clientWidth;
+    prevBtn.disabled = trackEl.scrollLeft <= 4;
+    nextBtn.disabled = maxScroll - trackEl.scrollLeft <= 4;
+  };
+  trackEl.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
 
   const scrollByCard = (dir) => {
-    const firstCard = shortsTrack.querySelector('.short-card');
-    const step = firstCard ? firstCard.offsetWidth + 20 : shortsTrack.clientWidth * 0.85;
-    shortsTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+    const firstCard = trackEl.querySelector(cardSelector);
+    const step = firstCard ? firstCard.offsetWidth + 20 : trackEl.clientWidth;
+    trackEl.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
-  shortsPrev.addEventListener('click', () => scrollByCard(-1));
-  shortsNext.addEventListener('click', () => scrollByCard(1));
-  updateCarouselButtons();
+  prevBtn.addEventListener('click', () => scrollByCard(-1));
+  nextBtn.addEventListener('click', () => scrollByCard(1));
+  update();
+  return update;
 }
+
+const shortsTrack = document.getElementById('shortsTrack');
+const shortsControls = document.getElementById('shortsControls');
+const updateShortsButtons = bindCarousel(
+  shortsTrack,
+  document.getElementById('shortsPrev'),
+  document.getElementById('shortsNext'),
+  '.short-card'
+);
+
+const longFormTrack = document.getElementById('longFormTrack');
+const longFormControls = document.getElementById('longFormControls');
+const updateLongFormButtons = bindCarousel(
+  longFormTrack,
+  document.getElementById('longFormPrev'),
+  document.getElementById('longFormNext'),
+  '.longform-card'
+);
 
 // Thumbnail fallback chain for YouTube IDs (maxres -> sd -> hq)
 function attachThumbFallback(img, videoId) {
@@ -188,27 +201,88 @@ async function syncInMotionVideos() {
         if (shortsControls) {
           shortsControls.hidden = validShorts.length <= 3;
         }
-        updateCarouselButtons();
+        updateShortsButtons();
       }
     }
 
-    // 3. Long-Form YouTube Sample
-    const longCard = document.getElementById('longFormCard');
-    if (longCard) {
-      if (cfg.longFormEnabled === false || !cfg.longFormVideoId) {
-        longCard.hidden = true;
+    // 3. Long-Form YouTube Samples (supports array longFormSamples + legacy single longFormVideoId)
+    const longSection = document.getElementById('longFormSection');
+    if (longSection && longFormTrack) {
+      const rawLongList =
+        Array.isArray(cfg.longFormSamples) && cfg.longFormSamples.length > 0
+          ? cfg.longFormSamples
+          : cfg.longFormVideoId
+            ? [
+                {
+                  id: cfg.longFormVideoId,
+                  title: cfg.longFormHeading || 'Long-Form YouTube Sample',
+                  eyebrow: cfg.longFormEyebrow || 'YouTube · 16:9',
+                  description: cfg.longFormDescription || '',
+                },
+              ]
+            : [];
+
+      const validLong = rawLongList.filter((item) => item && item.id && item.id.trim());
+
+      if (cfg.longFormEnabled === false || validLong.length === 0) {
+        longSection.hidden = true;
       } else {
-        longCard.hidden = false;
-        longCard.dataset.videoId = cfg.longFormVideoId;
-        longCard.dataset.videoTitle = cfg.longFormHeading || 'Long-Form YouTube Sample';
-        const lTitle = document.getElementById('longFormTitle');
-        const lDesc = document.getElementById('longFormDesc');
-        const lPill = document.getElementById('longFormPill');
-        const lImg = longCard.querySelector('img');
-        if (lTitle && cfg.longFormHeading) lTitle.textContent = cfg.longFormHeading;
-        if (lDesc && cfg.longFormDescription) lDesc.textContent = cfg.longFormDescription;
-        if (lPill && cfg.longFormEyebrow) lPill.textContent = cfg.longFormEyebrow;
-        if (lImg) attachThumbFallback(lImg, cfg.longFormVideoId);
+        longSection.hidden = false;
+        longFormTrack.innerHTML = '';
+
+        validLong.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'video-card video-longform longform-card';
+          btn.dataset.videoId = item.id.trim();
+          btn.dataset.videoTitle = item.title || `YouTube Edit ${idx + 1}`;
+
+          const thumb = document.createElement('div');
+          thumb.className = 'video-thumb video-thumb-wide';
+
+          const img = document.createElement('img');
+          img.alt = item.title || `YouTube Edit ${idx + 1}`;
+          img.loading = 'lazy';
+          attachThumbFallback(img, item.id.trim());
+
+          const pill = document.createElement('span');
+          pill.className = 'video-pill';
+          pill.textContent = item.eyebrow || 'YouTube · 16:9';
+
+          const play = document.createElement('span');
+          play.className = 'play-btn';
+          play.setAttribute('aria-hidden', 'true');
+          play.textContent = '▶';
+
+          thumb.append(img, pill, play);
+
+          const meta = document.createElement('div');
+          meta.className = 'video-meta';
+
+          const kicker = document.createElement('span');
+          kicker.className = 'video-kicker';
+          kicker.textContent = `LONG-FORM YOUTUBE · ${String(idx + 1).padStart(2, '0')}`;
+
+          const h3 = document.createElement('h3');
+          h3.textContent = item.title || 'Long-Form YouTube Edit';
+
+          const p = document.createElement('p');
+          p.textContent = item.description || '';
+
+          meta.append(kicker, h3, p);
+          btn.append(thumb, meta);
+          longFormTrack.appendChild(btn);
+        });
+
+        const longCountEl = document.getElementById('longFormCount');
+        if (longCountEl) {
+          const label = validLong.length === 1 ? 'video' : 'videos';
+          longCountEl.textContent = `${String(validLong.length).padStart(2, '0')} ${label} · synced live with InMotion Studio`;
+        }
+        if (longFormControls) {
+          longFormControls.hidden = validLong.length <= 1;
+        }
+        updateLongFormButtons();
       }
     }
   } catch {
