@@ -183,7 +183,7 @@ async function syncInMotionVideos() {
 
           const pill = document.createElement('span');
           pill.className = 'video-pill';
-          pill.textContent = String(idx + 1).padStart(2, '0');
+          pill.textContent = (sample.tag && sample.tag.trim()) ? sample.tag.trim() : String(idx + 1).padStart(2, '0');
 
           const play = document.createElement('span');
           play.className = 'play-btn';

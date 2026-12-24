@@ -152,6 +152,8 @@ const DEFAULT_PORTFOLIO_CONFIG = {
 };
 
 let state = structuredClone(DEFAULT_PORTFOLIO_CONFIG);
+let mainStudioConfig = null;
+let videosDirty = false;
 
 const loginView = document.getElementById('loginView');
 const adminView = document.getElementById('adminView');
@@ -190,15 +192,42 @@ function mergeConfig(saved) {
 async function loadPortfolioConfig() {
   const { data, error } = await sb
     .from('studio_settings')
-    .select('config')
-    .eq('id', 'portfolio')
-    .maybeSingle();
+    .select('id, config')
+    .in('id', ['portfolio', 'main']);
 
   if (error) {
     showFeedback('error', `Erro ao carregar do Supabase: ${error.message}`);
     return;
   }
-  state = mergeConfig(data?.config);
+
+  const portfolioRow = data?.find((r) => r.id === 'portfolio');
+  const mainRow = data?.find((r) => r.id === 'main');
+
+  state = mergeConfig(portfolioRow?.config);
+  mainStudioConfig = mainRow?.config && typeof mainRow.config === 'object'
+    ? structuredClone(mainRow.config)
+    : {
+        heroVideoId: 'hrPDWBNylc8',
+        heroVideoTitle: 'Raw Reel vs Edited Reel — Demo Edit',
+        heroVideoCaption: 'Raw vs edited talking-head demo — pacing, motion graphics, visual hooks, and sound design.',
+        shortsSamples: [],
+        longFormEnabled: true,
+        longFormSamples: [],
+      };
+
+  if (!Array.isArray(mainStudioConfig.shortsSamples)) mainStudioConfig.shortsSamples = [];
+  if (!Array.isArray(mainStudioConfig.longFormSamples) || mainStudioConfig.longFormSamples.length === 0) {
+    mainStudioConfig.longFormSamples = mainStudioConfig.longFormVideoId
+      ? [{
+          id: mainStudioConfig.longFormVideoId,
+          title: mainStudioConfig.longFormHeading || 'Long-Form YouTube Sample',
+          eyebrow: mainStudioConfig.longFormEyebrow || 'YouTube · 16:9',
+          description: mainStudioConfig.longFormDescription || '',
+          ctaLabel: mainStudioConfig.longFormCtaLabel || 'Pay $150 — Start 24h Pilot',
+        }]
+      : [];
+  }
+  videosDirty = false;
   renderAll();
 }
 
@@ -380,8 +409,148 @@ function renderHeroAndContact() {
   document.getElementById('videoSiteUrl').value = state.videoSiteUrl || '';
 }
 
+function moveVideoItem(listKey, from, to) {
+  const list = mainStudioConfig?.[listKey];
+  if (!Array.isArray(list) || to < 0 || to >= list.length || from === to) return;
+  const [moved] = list.splice(from, 1);
+  list.splice(to, 0, moved);
+  videosDirty = true;
+  clearFeedback();
+  renderVideos();
+}
+
+function renderVideos() {
+  if (!mainStudioConfig) return;
+  document.getElementById('vidHeroId').value = mainStudioConfig.heroVideoId || '';
+  document.getElementById('vidHeroTitle').value = mainStudioConfig.heroVideoTitle || '';
+  document.getElementById('vidHeroCaption').value = mainStudioConfig.heroVideoCaption || '';
+
+  const shorts = mainStudioConfig.shortsSamples || [];
+  document.getElementById('shortsAdminCount').textContent = String(shorts.length);
+  const shortsWrap = document.getElementById('shortsAdminList');
+  shortsWrap.innerHTML = '';
+
+  shorts.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    const posOpts = shorts.map((_, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}</option>`).join('');
+    card.innerHTML = `
+      <div class="item-top">
+        <div class="item-pos">
+          <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
+          <label style="font-size:0.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+            Posição: <select class="select pos-select" data-act="pos">${posOpts}</select>
+          </label>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-icon" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn btn-icon" data-act="down" ${idx === shorts.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn btn-icon btn-danger" data-act="del">✕</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>ID YouTube</label>
+          <input type="text" class="input" data-f="id" value="${(item.id || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Tag (pílula no topo do vídeo)</label>
+          <input type="text" class="input" data-f="tag" placeholder="Motion Graphics" value="${(item.tag || '').replace(/"/g, '&quot;')}" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field" style="margin-bottom:0;">
+          <label>Título</label>
+          <input type="text" class="input" data-f="title" value="${(item.title || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Descrição curta</label>
+          <input type="text" class="input" data-f="meta" value="${(item.meta || '').replace(/"/g, '&quot;')}" />
+        </div>
+      </div>
+    `;
+    card.querySelector('[data-act="pos"]').addEventListener('change', (e) => moveVideoItem('shortsSamples', idx, Number(e.target.value)));
+    card.querySelector('[data-act="up"]').addEventListener('click', () => moveVideoItem('shortsSamples', idx, idx - 1));
+    card.querySelector('[data-act="down"]').addEventListener('click', () => moveVideoItem('shortsSamples', idx, idx + 1));
+    card.querySelector('[data-act="del"]').addEventListener('click', () => {
+      mainStudioConfig.shortsSamples.splice(idx, 1);
+      videosDirty = true;
+      renderVideos();
+    });
+    card.querySelectorAll('[data-f]').forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        mainStudioConfig.shortsSamples[idx][e.target.dataset.f] = e.target.value;
+        videosDirty = true;
+        clearFeedback();
+      });
+    });
+    shortsWrap.appendChild(card);
+  });
+
+  const longs = mainStudioConfig.longFormSamples || [];
+  document.getElementById('longAdminCount').textContent = String(longs.length);
+  const longWrap = document.getElementById('longAdminList');
+  longWrap.innerHTML = '';
+
+  longs.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    const posOpts = longs.map((_, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}</option>`).join('');
+    card.innerHTML = `
+      <div class="item-top">
+        <div class="item-pos">
+          <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
+          <label style="font-size:0.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+            Posição: <select class="select pos-select" data-act="pos">${posOpts}</select>
+          </label>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-icon" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn btn-icon" data-act="down" ${idx === longs.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn btn-icon btn-danger" data-act="del">✕</button>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>ID YouTube (16:9)</label>
+          <input type="text" class="input" data-f="id" value="${(item.id || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Tag / Eyebrow</label>
+          <input type="text" class="input" data-f="eyebrow" placeholder="YouTube · 16:9" value="${(item.eyebrow || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Título</label>
+          <input type="text" class="input" data-f="title" value="${(item.title || '').replace(/"/g, '&quot;')}" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>Descrição</label>
+        <input type="text" class="input" data-f="description" value="${(item.description || '').replace(/"/g, '&quot;')}" />
+      </div>
+    `;
+    card.querySelector('[data-act="pos"]').addEventListener('change', (e) => moveVideoItem('longFormSamples', idx, Number(e.target.value)));
+    card.querySelector('[data-act="up"]').addEventListener('click', () => moveVideoItem('longFormSamples', idx, idx - 1));
+    card.querySelector('[data-act="down"]').addEventListener('click', () => moveVideoItem('longFormSamples', idx, idx + 1));
+    card.querySelector('[data-act="del"]').addEventListener('click', () => {
+      mainStudioConfig.longFormSamples.splice(idx, 1);
+      videosDirty = true;
+      renderVideos();
+    });
+    card.querySelectorAll('[data-f]').forEach((inp) => {
+      inp.addEventListener('input', (e) => {
+        mainStudioConfig.longFormSamples[idx][e.target.dataset.f] = e.target.value;
+        videosDirty = true;
+        clearFeedback();
+      });
+    });
+    longWrap.appendChild(card);
+  });
+}
+
 function renderAll() {
   renderProjects();
+  renderVideos();
   renderHeroAndContact();
 }
 
@@ -402,13 +571,52 @@ function renderAll() {
   });
 });
 
+// Bind hero video inputs
+[
+  ['vidHeroId', 'heroVideoId'],
+  ['vidHeroTitle', 'heroVideoTitle'],
+  ['vidHeroCaption', 'heroVideoCaption'],
+].forEach(([elId, key]) => {
+  document.getElementById(elId).addEventListener('input', (e) => {
+    if (!mainStudioConfig) return;
+    mainStudioConfig[key] = e.target.value;
+    videosDirty = true;
+    clearFeedback();
+  });
+});
+
+document.getElementById('addShortBtn').addEventListener('click', () => {
+  if (!mainStudioConfig) return;
+  mainStudioConfig.shortsSamples.push({
+    id: '',
+    tag: 'Motion Graphics',
+    title: 'New Short',
+    meta: 'Motion graphics · Short-form & UI',
+  });
+  videosDirty = true;
+  renderVideos();
+});
+
+document.getElementById('addLongBtn').addEventListener('click', () => {
+  if (!mainStudioConfig) return;
+  mainStudioConfig.longFormSamples.push({
+    id: '',
+    eyebrow: 'YouTube · 16:9',
+    title: 'New YouTube Edit',
+    description: 'Retention pacing, motion graphics, and B-roll rhythm.',
+    ctaLabel: mainStudioConfig.longFormCtaLabel || 'Pay $150 — Start 24h Pilot',
+  });
+  videosDirty = true;
+  renderVideos();
+});
+
 // Tabs
 document.querySelectorAll('.tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     const target = btn.dataset.tab;
-    ['projects', 'hero', 'contact'].forEach((id) => {
+    ['projects', 'videos', 'hero', 'contact'].forEach((id) => {
       document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== target);
     });
   });
@@ -444,16 +652,38 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
   clearFeedback();
 
   try {
+    const now = new Date().toISOString();
     const { error } = await sb.from('studio_settings').upsert(
       {
         id: 'portfolio',
         config: state,
-        updated_at: new Date().toISOString(),
+        updated_at: now,
       },
       { onConflict: 'id' }
     );
     if (error) throw error;
-    showFeedback('success', 'Alterações salvas e publicadas ao vivo no blayk11.github.io!');
+
+    if (videosDirty && mainStudioConfig) {
+      const firstLong = mainStudioConfig.longFormSamples?.[0];
+      if (firstLong) {
+        mainStudioConfig.longFormVideoId = firstLong.id || mainStudioConfig.longFormVideoId;
+        mainStudioConfig.longFormHeading = firstLong.title || mainStudioConfig.longFormHeading;
+        mainStudioConfig.longFormEyebrow = firstLong.eyebrow || mainStudioConfig.longFormEyebrow;
+        mainStudioConfig.longFormDescription = firstLong.description || mainStudioConfig.longFormDescription;
+      }
+      const { error: vidErr } = await sb.from('studio_settings').upsert(
+        {
+          id: 'main',
+          config: mainStudioConfig,
+          updated_at: now,
+        },
+        { onConflict: 'id' }
+      );
+      if (vidErr) throw vidErr;
+      videosDirty = false;
+    }
+
+    showFeedback('success', 'Alterações salvas e publicadas ao vivo nos dois sites!');
   } catch (err) {
     showFeedback('error', `Erro ao salvar no Supabase: ${err?.message || err}`);
   } finally {

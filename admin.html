@@ -433,6 +433,7 @@
 
       <nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="projects">Projetos Web (Mural)</button>
+        <button type="button" class="tab-btn" data-tab="videos">Vídeos &amp; Tags</button>
         <button type="button" class="tab-btn" data-tab="hero">Hero &amp; Perfil</button>
         <button type="button" class="tab-btn" data-tab="contact">Contato &amp; Links</button>
       </nav>
@@ -449,7 +450,55 @@
         <div id="projectsList"></div>
       </section>
 
-      <!-- TAB 2: HERO -->
+      <!-- TAB 2: VIDEOS & TAGS (synced with InMotion Studio) -->
+      <section id="tab-videos" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Vídeos &amp; Tags (Sincronizado com InMotion Studio)</h2>
+            <p>Edite IDs, <strong>Tags (pílulas)</strong>, títulos, descrições e ordem dos Shorts e Vídeos Longos — atualiza os dois sites ao mesmo tempo.</p>
+          </div>
+        </div>
+
+        <div class="item-card" style="margin-bottom:22px;">
+          <div class="item-top" style="margin-bottom:12px;">
+            <span class="badge-num">DEMO ANTES / DEPOIS (HERO)</span>
+          </div>
+          <div class="grid-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="vidHeroId">ID YouTube</label>
+              <input id="vidHeroId" type="text" class="input" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="vidHeroTitle">Título</label>
+              <input id="vidHeroTitle" type="text" class="input" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="vidHeroCaption">Legenda</label>
+              <input id="vidHeroCaption" type="text" class="input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-head" style="padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1rem;">Shorts / Reels (9:16) — <span id="shortsAdminCount">0</span></h2>
+            <p>Use o campo <strong>Tag</strong> para definir a etiqueta que aparece no vídeo (ex: <code>Motion Graphics</code>, <code>Short-Form</code>, <code>UI Demo</code>).</p>
+          </div>
+          <button type="button" id="addShortBtn" class="btn btn-accent">+ Adicionar Short</button>
+        </div>
+        <div id="shortsAdminList" style="margin-bottom:28px;"></div>
+
+        <div class="panel-head" style="padding-bottom:12px;margin-bottom:14px;">
+          <div>
+            <h2 style="font-size:1rem;">Vídeos Longos / YouTube (16:9) — <span id="longAdminCount">0</span></h2>
+            <p>Use o campo <strong>Tag / Eyebrow</strong> para definir a etiqueta (ex: <code>YouTube · 16:9</code>, <code>Long-Form · Motion</code>).</p>
+          </div>
+          <button type="button" id="addLongBtn" class="btn btn-accent">+ Adicionar Vídeo Longo</button>
+        </div>
+        <div id="longAdminList"></div>
+      </section>
+
+      <!-- TAB 3: HERO -->
       <section id="tab-hero" class="panel hidden">
         <div class="panel-head">
           <div>
