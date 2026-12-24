@@ -634,11 +634,11 @@ function animateHeroHeadlineWords() {
   h1.childNodes.forEach((child) => collectTokens(child, false));
   if (tokens.length === 0) return;
 
-  // Pace words so the last word finishes right at ~1.05s with the rest of the Hero
+  // Pace words so the last word finishes right at 0.95s in lockstep with the rest of the Hero
   const totalWords = tokens.length;
   const startOffset = 0.05;
-  const slamDuration = 0.38;
-  const endTarget = 1.05;
+  const slamDuration = 0.32;
+  const endTarget = 0.95;
   const step = totalWords > 1 ? (endTarget - slamDuration - startOffset) / (totalWords - 1) : 0;
 
   h1.innerHTML = '';

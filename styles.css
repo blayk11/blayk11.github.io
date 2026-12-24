@@ -77,13 +77,24 @@ a {
   }
 }
 
-/* Cinema-grade synchronized Hero choreography (~1.05s master finish) */
+/* Cinema-grade synchronized Hero choreography (all land visually together at ~0.95s) */
 @keyframes pureFade {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes dropFromTop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -131,7 +142,7 @@ a {
 @keyframes cardSettle {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.975);
+    transform: translate3d(0, 22px, 0) scale(0.975);
   }
   to {
     opacity: 1;
@@ -139,48 +150,49 @@ a {
   }
 }
 
-/* Yellow (eyebrow) & Purple (metrics): pure opacity fade finishing at ~1.05s */
+/* Yellow (eyebrow): drops vertically from top -> finishes at 0.95s */
 .hero-copy .eyebrow {
-  animation: pureFade 0.98s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  animation: dropFromTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 
+/* Purple (metrics): pure opacity fade -> finishes at 0.95s */
 .hero-copy .hero-metrics {
-  animation: pureFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  animation: pureFade 0.60s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
-/* Orange (H1): word-by-word punchy slam, no shake */
+/* Orange (H1): word-by-word punchy slam, no shake -> last word finishes at 0.95s */
 .word-slam {
   display: inline-block;
   transform-origin: center center;
-  animation: wordSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0.05s) both;
+  animation: wordSlam 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0.05s) both;
   will-change: transform, opacity;
 }
 
-/* Aqua (subtitle): smooth slide from left finishing at ~1.05s */
+/* Aqua (subtitle): smooth slide from left -> finishes at 0.95s */
 .hero-copy .hero-sub {
-  animation: slideFromLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  animation: slideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 
-/* Brown (buttons): pop from own center finishing together at ~1.05s */
+/* Brown (buttons): pop from own center -> all 3 finish together at 0.95s */
 .hero-actions > a {
   transform-origin: center center;
   will-change: transform, opacity;
 }
 
 .hero-actions > a:nth-child(1) {
-  animation: popCenter 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  animation: popCenter 0.50s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
 }
 
 .hero-actions > a:nth-child(2) {
-  animation: popCenter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.53s both;
+  animation: popCenter 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
 }
 
 .hero-actions > a:nth-child(3) {
-  animation: popCenter 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.61s both;
+  animation: popCenter 0.40s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
 }
 
 .hero-card {
-  animation: cardSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  animation: cardSettle 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
 }
 
 .reveal-ready {
