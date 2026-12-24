@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio CMS — blayk11.github.io | InMotion Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0B0C;
+      --surface: #121214;
+      --surface-2: #18181B;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #F3F2EE;
+      --muted: #A0A0A6;
+      --accent: #FFA896;
+      --accent-hover: #FF947E;
+      --danger: #f87171;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Login View */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 32px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+    }
+
+    .login-card h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Top Header */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 11, 12, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      min-height: 68px;
+      padding: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-hover);
+      background: transparent;
+      color: var(--text);
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover:not(:disabled) { border-color: var(--text); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0B0B0C;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    .btn-full { width: 100%; padding: 12px 16px; font-size: 0.88rem; }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 0.86rem;
+      transition: border-color 0.16s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .textarea { resize: vertical; min-height: 68px; }
+
+    /* Feedback Banner */
+    .feedback {
+      margin: 20px 0 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.success {
+      border-color: rgba(255, 168, 150, 0.55);
+      background: rgba(255, 168, 150, 0.08);
+      color: var(--text);
+    }
+
+    .feedback.error {
+      border-color: rgba(248, 113, 113, 0.5);
+      background: rgba(248, 113, 113, 0.1);
+      color: #fecaca;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 48px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .panel-head p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Project Item Card */
+    .item-card {
+      background: rgba(11, 11, 12, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .item-pos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pos-select {
+      width: auto;
+      padding: 4px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .item-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .thumb-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #070708;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .thumb-upload {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 7px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .thumb-upload:hover { background: #222228; }
+    .thumb-upload input { display: none; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 760px) {
+      .item-body, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="brand-row">
+        <svg width="32" height="20" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="12" r="9.5" fill="#FFFFFF" />
+          <path d="M18.5 3.6A9.5 9.5 0 0 1 18.5 20.4" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M24.5 5.2A7.8 7.8 0 0 1 24.5 18.8" stroke="#FFA896" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="brand-title">Portfolio CMS</div>
+          <div class="brand-sub">BLAYK11.GITHUB.IO</div>
+        </div>
+      </div>
+
+      <h1>Acesso Admin</h1>
+      <p>Use o mesmo e-mail e senha do painel da InMotion Studio.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">E-mail</label>
+          <input id="loginEmail" type="email" class="input" placeholder="c.inmotion.design@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Senha</label>
+          <input id="loginPassword" type="password" class="input" placeholder="••••••••" required />
+        </div>
+        <div id="loginError" class="feedback error hidden" style="margin: 0 0 14px;"></div>
+        <button type="submit" id="loginBtn" class="btn btn-accent btn-full">Entrar no Painel</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN APP -->
+  <div id="adminView" class="hidden">
+    <header class="admin-header">
+      <div class="container header-inner">
+        <div class="brand-row" style="margin-bottom: 0;">
+          <svg width="30" height="19" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="12" r="9.5" fill="#FFFFFF" />
+            <path d="M18.5 3.6A9.5 9.5 0 0 1 18.5 20.4" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M24.5 5.2A7.8 7.8 0 0 1 24.5 18.8" stroke="#FFA896" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="brand-title">Portfolio CMS</div>
+            <div class="brand-sub">BLAYK11.GITHUB.IO · SUPABASE</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="https://blayk11.github.io/" target="_blank" rel="noopener noreferrer" class="btn">Ver Site ↗</a>
+          <a href="https://inmotionstudio.netlify.app/admin" target="_blank" rel="noopener noreferrer" class="btn">InMotion Admin ↗</a>
+          <button type="button" id="resetBtn" class="btn">Restaurar Padrão</button>
+          <button type="button" id="saveBtn" class="btn btn-accent">Salvar no Site</button>
+          <button type="button" id="logoutBtn" class="btn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="feedbackBox" class="feedback hidden"></div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="projects">Projetos Web (Mural)</button>
+        <button type="button" class="tab-btn" data-tab="hero">Hero &amp; Perfil</button>
+        <button type="button" class="tab-btn" data-tab="contact">Contato &amp; Links</button>
+      </nav>
+
+      <!-- TAB 1: PROJECTS -->
+      <section id="tab-projects" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Mural de Projetos (<span id="projectCount">0</span>)</h2>
+            <p>A ordem abaixo define exatamente a sequência no <strong>blayk11.github.io</strong>. Você pode subir prints novos direto para o Supabase Storage.</p>
+          </div>
+          <button type="button" id="addProjectBtn" class="btn btn-accent">+ Adicionar Projeto</button>
+        </div>
+        <div id="projectsList"></div>
+      </section>
+
+      <!-- TAB 2: HERO -->
+      <section id="tab-hero" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Hero &amp; Card de Perfil (EN)</h2>
+            <p>Textos principais em inglês exibidos na entrada do portfólio.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="heroEyebrow">Eyebrow (topo)</label>
+            <input id="heroEyebrow" type="text" class="input" />
+          </div>
+          <div class="field">
+            <label for="statusLabel">Badge de disponibilidade (ex: Available)</label>
+            <input id="statusLabel" type="text" class="input" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="heroHeadline">Headline principal (use &lt;span class="accent-text"&gt;...&lt;/span&gt; para o salmão)</label>
+          <input id="heroHeadline" type="text" class="input" />
+        </div>
+
+        <div class="field">
+          <label for="heroSub">Subtítulo do Hero</label>
+          <textarea id="heroSub" class="textarea"></textarea>
+        </div>
+
+        <div class="grid-2" id="metricsEditor" style="margin-top: 18px;"></div>
+      </section>
+
+      <!-- TAB 3: CONTACT -->
+      <section id="tab-contact" class="panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Contato &amp; Links Oficiais</h2>
+            <p>Links usados nos botões do Hero, seção de Contato e Rodapé. (Os vídeos continuam sendo gerenciados no InMotion Admin.)</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="contactEmail">E-mail de contato</label>
+            <input id="contactEmail" type="email" class="input" />
+          </div>
+          <div class="field">
+            <label for="studioIg">Instagram do Estúdio (handle)</label>
+            <input id="studioIg" type="text" class="input" placeholder="@c.inmotion.studio" />
+          </div>
+          <div class="field">
+            <label for="personalIg">Instagram Pessoal (handle)</label>
+            <input id="personalIg" type="text" class="input" placeholder="@blayk11" />
+          </div>
+          <div class="field">
+            <label for="videoSiteUrl">URL do Site de Vídeo &amp; Motion</label>
+            <input id="videoSiteUrl" type="url" class="input" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

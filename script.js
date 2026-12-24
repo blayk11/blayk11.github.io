@@ -1,10 +1,17 @@
-// Category filter for the web portfolio grid
+// Category filter for the web portfolio grid (supports dynamically rendered cards)
 const filterBtns = document.querySelectorAll('.filter-btn');
-const workCards = document.querySelectorAll('.work-card');
+let activeWorkFilter = 'all';
+
+function applyWorkFilter() {
+  document.querySelectorAll('.work-card').forEach((card) => {
+    const match = activeWorkFilter === 'all' || card.dataset.category === activeWorkFilter;
+    card.classList.toggle('is-hidden', !match);
+  });
+}
 
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    const filter = btn.dataset.filter;
+    activeWorkFilter = btn.dataset.filter;
 
     filterBtns.forEach((b) => {
       b.classList.remove('active');
@@ -12,11 +19,7 @@ filterBtns.forEach((btn) => {
     });
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
-
-    workCards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !match);
-    });
+    applyWorkFilter();
   });
 });
 
@@ -123,7 +126,7 @@ const INMOTION_SUPABASE_ANON = 'sb_publishable_WFzg1LsHtHIe_3Wo96LoSg_UkJqsoym';
 async function syncInMotionVideos() {
   try {
     const res = await fetch(
-      `${INMOTION_SUPABASE_URL}/rest/v1/studio_settings?select=config&id=eq.main`,
+      `${INMOTION_SUPABASE_URL}/rest/v1/studio_settings?select=id,config&id=in.(main,portfolio)`,
       {
         headers: {
           apikey: INMOTION_SUPABASE_ANON,
@@ -133,7 +136,14 @@ async function syncInMotionVideos() {
     );
     if (!res.ok) return;
     const rows = await res.json();
-    const cfg = rows?.[0]?.config;
+    const mainRow = rows?.find((r) => r.id === 'main');
+    const portfolioRow = rows?.find((r) => r.id === 'portfolio');
+
+    if (portfolioRow?.config && typeof portfolioRow.config === 'object') {
+      applyPortfolioCmsConfig(portfolioRow.config);
+    }
+
+    const cfg = mainRow?.config;
     if (!cfg || typeof cfg !== 'object') return;
 
     // 1. Hero Before/After Demo
@@ -435,6 +445,112 @@ async function syncDynamicChannels(videoIds) {
   }
 }
 
+function applyPortfolioCmsConfig(pcfg) {
+  // Update EN dictionary and DOM if currently in EN
+  const isEn = document.documentElement.lang !== 'pt-BR';
+  if (pcfg.heroEyebrow) {
+    I18N.en.hero_eyebrow = pcfg.heroEyebrow;
+    if (isEn) {
+      const el = document.querySelector('[data-i18n="hero_eyebrow"]');
+      if (el) el.textContent = pcfg.heroEyebrow;
+    }
+  }
+  if (pcfg.heroHeadline) {
+    I18N.en.hero_h1 = pcfg.heroHeadline;
+    if (isEn) {
+      const el = document.querySelector('[data-i18n-html="hero_h1"]');
+      if (el) {
+        el.innerHTML = pcfg.heroHeadline;
+        animateHeroHeadlineWords();
+      }
+    }
+  }
+  if (pcfg.heroSub) {
+    I18N.en.hero_sub = pcfg.heroSub;
+    if (isEn) {
+      const el = document.querySelector('[data-i18n-html="hero_sub"]');
+      if (el) el.innerHTML = pcfg.heroSub;
+    }
+  }
+  if (pcfg.statusLabel) {
+    I18N.en.card_status = pcfg.statusLabel;
+    if (isEn) {
+      const el = document.querySelector('[data-i18n="card_status"]');
+      if (el) el.textContent = pcfg.statusLabel;
+    }
+  }
+  if (Array.isArray(pcfg.metrics) && pcfg.metrics.length === 4) {
+    const metricEls = document.querySelectorAll('.hero-metrics .metric');
+    pcfg.metrics.forEach((m, i) => {
+      if (!metricEls[i]) return;
+      const valEl = metricEls[i].querySelector('.metric-val');
+      const lblEl = metricEls[i].querySelector('.metric-lbl');
+      if (valEl && m.value && isEn) valEl.textContent = m.value;
+      if (lblEl && m.label && isEn) lblEl.textContent = m.label;
+    });
+  }
+
+  // Render projects mural in exact Admin order
+  const workGrid = document.getElementById('workGrid');
+  if (workGrid && Array.isArray(pcfg.projects) && pcfg.projects.length > 0) {
+    workGrid.innerHTML = '';
+    pcfg.projects.forEach((proj, idx) => {
+      const a = document.createElement('a');
+      a.className = 'work-card reveal-ready';
+      a.dataset.category = proj.category || 'landing';
+      a.href = proj.url || '#';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.style.setProperty('--reveal-delay', `${(idx % 3) * 85}ms`);
+
+      const frame = document.createElement('div');
+      frame.className = 'shot-frame';
+
+      const bar = document.createElement('div');
+      bar.className = 'browser-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      bar.innerHTML = '<span></span><span></span><span></span>';
+
+      const img = document.createElement('img');
+      img.src = proj.image || '';
+      img.alt = `${proj.title || 'Project'} preview`;
+      img.loading = 'lazy';
+
+      const badge = document.createElement('span');
+      badge.className = 'visit-badge';
+      badge.textContent = proj.badge || (proj.category === 'product' ? 'Live App ↗' : 'Live Site ↗');
+
+      frame.append(bar, img, badge);
+
+      const meta = document.createElement('div');
+      meta.className = 'work-meta';
+
+      const tag = document.createElement('span');
+      tag.className = 'work-tag';
+      tag.textContent = proj.tag || 'Project';
+
+      const h3 = document.createElement('h3');
+      h3.textContent = proj.title || 'Untitled';
+
+      const p = document.createElement('p');
+      p.textContent = proj.description || '';
+
+      meta.append(tag, h3, p);
+      a.append(frame, meta);
+      workGrid.appendChild(a);
+      if (window.__portfolioRevealObserver) {
+        window.__portfolioRevealObserver.observe(a);
+      } else {
+        a.classList.add('is-visible');
+      }
+    });
+
+    const countEl = document.querySelector('.filter-btn[data-filter="all"] .count');
+    if (countEl) countEl.textContent = String(pcfg.projects.length);
+    applyWorkFilter();
+  }
+}
+
 syncInMotionVideos();
 
 // One-click email copy
@@ -704,5 +820,6 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
   );
 
+  window.__portfolioRevealObserver = observer;
   revealTargets.forEach((el) => observer.observe(el));
 }
