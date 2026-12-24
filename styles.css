@@ -77,11 +77,61 @@ a {
   }
 }
 
-/* Cinema-grade entrance & scroll-build motion */
-@keyframes heroRise {
+/* Cinema-grade synchronized Hero choreography (~1.05s master finish) */
+@keyframes pureFade {
   from {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wordSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.48) translate3d(0, -4px, 0);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(0.97) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes popCenter {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cardSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.975);
   }
   to {
     opacity: 1;
@@ -89,22 +139,54 @@ a {
   }
 }
 
-.hero-copy > *,
-.hero-card {
-  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Yellow (eyebrow) & Purple (metrics): pure opacity fade finishing at ~1.05s */
+.hero-copy .eyebrow {
+  animation: pureFade 0.98s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
 
-.hero-copy > :nth-child(1) { animation-delay: 0.05s; }
-.hero-copy > :nth-child(2) { animation-delay: 0.14s; }
-.hero-copy > :nth-child(3) { animation-delay: 0.24s; }
-.hero-copy > :nth-child(4) { animation-delay: 0.34s; }
-.hero-copy > :nth-child(5) { animation-delay: 0.44s; }
-.hero-card { animation-delay: 0.26s; }
+.hero-copy .hero-metrics {
+  animation: pureFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+/* Orange (H1): word-by-word punchy slam, no shake */
+.word-slam {
+  display: inline-block;
+  transform-origin: center center;
+  animation: wordSlam 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0.05s) both;
+  will-change: transform, opacity;
+}
+
+/* Aqua (subtitle): smooth slide from left finishing at ~1.05s */
+.hero-copy .hero-sub {
+  animation: slideFromLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Brown (buttons): pop from own center finishing together at ~1.05s */
+.hero-actions > a {
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.hero-actions > a:nth-child(1) {
+  animation: popCenter 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+.hero-actions > a:nth-child(2) {
+  animation: popCenter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.53s both;
+}
+
+.hero-actions > a:nth-child(3) {
+  animation: popCenter 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.61s both;
+}
+
+.hero-card {
+  animation: cardSettle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
 
 .reveal-ready {
   opacity: 0;
   transform: translate3d(0, 44px, 0) scale(0.97);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -128,7 +210,7 @@ a {
   background: var(--accent);
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+  transition: transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
 }
 
 .section-head.is-visible::after {
@@ -152,7 +234,11 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .bg-motif svg,
-  .hero-copy > *,
+  .hero-copy .eyebrow,
+  .hero-copy .hero-metrics,
+  .hero-copy .hero-sub,
+  .hero-actions > a,
+  .word-slam,
   .hero-card,
   .status-pill {
     animation: none !important;

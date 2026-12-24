@@ -599,6 +599,8 @@ function applyLanguage(lang) {
     if (dict[key] !== undefined) el.innerHTML = dict[key];
   });
 
+  animateHeroHeadlineWords();
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);
@@ -613,6 +615,46 @@ function applyLanguage(lang) {
 document.querySelectorAll('.lang-btn').forEach((btn) => {
   btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
 });
+
+// Split Hero H1 into word-by-word slam spans (keeps punctuation attached & accent color intact)
+function animateHeroHeadlineWords() {
+  const h1 = document.querySelector('.hero-copy h1');
+  if (!h1) return;
+
+  const tokens = [];
+  const collectTokens = (node, isAccent) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const parts = node.textContent.trim().split(/\s+/).filter(Boolean);
+      parts.forEach((word) => tokens.push({ word, isAccent }));
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const nextAccent = isAccent || node.classList.contains('accent-text');
+      node.childNodes.forEach((child) => collectTokens(child, nextAccent));
+    }
+  };
+  h1.childNodes.forEach((child) => collectTokens(child, false));
+  if (tokens.length === 0) return;
+
+  // Pace words so the last word finishes right at ~1.05s with the rest of the Hero
+  const totalWords = tokens.length;
+  const startOffset = 0.05;
+  const slamDuration = 0.38;
+  const endTarget = 1.05;
+  const step = totalWords > 1 ? (endTarget - slamDuration - startOffset) / (totalWords - 1) : 0;
+
+  h1.innerHTML = '';
+  tokens.forEach((tok, i) => {
+    const span = document.createElement('span');
+    span.className = tok.isAccent ? 'word-slam accent-text' : 'word-slam';
+    span.textContent = tok.word;
+    span.style.setProperty('--word-delay', `${(startOffset + i * step).toFixed(3)}s`);
+    h1.appendChild(span);
+    if (i < totalWords - 1) {
+      h1.appendChild(document.createTextNode(' '));
+    }
+  });
+}
+
+animateHeroHeadlineWords();
 
 try {
   const savedLang = localStorage.getItem('blayk11_lang');
@@ -633,7 +675,7 @@ if (portraitWrap) {
   });
 }
 
-// Clean once-only scroll-build reveal for sections and cards
+// Scroll-build reveal that replays cleanly every time you scroll back down
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll(
@@ -649,15 +691,17 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   });
 
   const observer = new IntersectionObserver(
-    (entries, obs) => {
+    (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+        } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
+          // Reset only when scrolled back up above the element so downward scroll rebuilds it
+          entry.target.classList.remove('is-visible');
         }
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -10% 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
