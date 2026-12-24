@@ -634,12 +634,12 @@ function animateHeroHeadlineWords() {
   h1.childNodes.forEach((child) => collectTokens(child, false));
   if (tokens.length === 0) return;
 
-  // Pace words across the exact same 0.05s -> 0.90s master window as every other Hero block
+  // Pace words across the exact same 0.05s -> 0.95s master window as every other Hero block
   const totalWords = tokens.length;
   const startOffset = 0.05;
-  const slamDuration = 0.30;
-  const endTarget = 0.90;
-  const step = totalWords > 1 ? (endTarget - slamDuration - startOffset) / (totalWords - 1) : 0;
+  const dropDuration = 0.34;
+  const endTarget = 0.95;
+  const step = totalWords > 1 ? (endTarget - dropDuration - startOffset) / (totalWords - 1) : 0;
 
   h1.innerHTML = '';
   tokens.forEach((tok, i) => {

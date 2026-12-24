@@ -77,7 +77,7 @@ a {
   }
 }
 
-/* Cinema-grade synchronized Hero choreography (all land visually together at ~0.95s) */
+/* Cinema-grade synchronized Hero choreography (all start at 0.05s and finish together at 0.95s) */
 @keyframes pureFade {
   from {
     opacity: 0;
@@ -87,36 +87,25 @@ a {
   }
 }
 
-@keyframes dropFromTop {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -24px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes wordSlam {
+@keyframes wordDrop {
   0% {
     opacity: 0;
-    transform: scale(1.48) translate3d(0, -4px, 0);
+    transform: translate3d(0, -46px, 0) scale(1.06);
   }
-  74% {
+  78% {
     opacity: 1;
-    transform: scale(0.97) translate3d(0, 0, 0);
+    transform: translate3d(0, 2px, 0) scale(0.99);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes slideFromLeft {
   from {
     opacity: 0;
-    transform: translate3d(-40px, 0, 0);
+    transform: translate3d(-44px, 0, 0);
   }
   to {
     opacity: 1;
@@ -127,11 +116,11 @@ a {
 @keyframes popCenter {
   0% {
     opacity: 0;
-    transform: scale(0.6);
+    transform: scale(0.62);
   }
-  72% {
+  78% {
     opacity: 1;
-    transform: scale(1.045);
+    transform: scale(1.03);
   }
   100% {
     opacity: 1;
@@ -150,38 +139,34 @@ a {
   }
 }
 
-/* Yellow (eyebrow): drops vertically from top (0.05s -> 0.90s) */
-.hero-copy .eyebrow {
-  animation: dropFromTop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-}
-
-/* Purple (metrics): pure opacity fade (0.05s -> 0.90s) */
+/* Red (eyebrow & metrics): pure opacity fade (0.05s -> 0.95s) */
+.hero-copy .eyebrow,
 .hero-copy .hero-metrics {
-  animation: pureFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: pureFade 0.90s ease-in-out 0.05s both;
 }
 
-/* Orange (H1): word-by-word punchy slam spanning the exact same 0.05s -> 0.90s window */
+/* Blue (H1): words drop vertically from above, 1 by 1, spanning 0.05s -> 0.95s */
 .word-slam {
   display: inline-block;
   transform-origin: center center;
-  animation: wordSlam 0.30s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0.05s) both;
+  animation: wordDrop 0.34s cubic-bezier(0.32, 0, 0.2, 1) var(--word-delay, 0.05s) both;
   will-change: transform, opacity;
 }
 
-/* Aqua (subtitle): smooth slide from left (0.05s -> 0.90s) */
+/* Subtitle: smooth slide from left (0.05s -> 0.95s, balanced easing so it lands with the last word) */
 .hero-copy .hero-sub {
-  animation: slideFromLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: slideFromLeft 0.90s cubic-bezier(0.35, 0.1, 0.25, 1) 0.05s both;
 }
 
-/* Brown (buttons): all 3 pop from own center together (0.05s -> 0.90s) */
+/* Buttons: all 3 pop from own center together (0.05s -> 0.95s) */
 .hero-actions > a {
   transform-origin: center center;
   will-change: transform, opacity;
-  animation: popCenter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: popCenter 0.90s cubic-bezier(0.35, 0.1, 0.25, 1) 0.05s both;
 }
 
 .hero-card {
-  animation: cardSettle 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: cardSettle 0.90s cubic-bezier(0.35, 0.1, 0.25, 1) 0.05s both;
 }
 
 .reveal-ready {
