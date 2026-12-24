@@ -392,20 +392,20 @@
         </div>
       </div>
 
-      <h1>Acesso Admin</h1>
-      <p>Use o mesmo e-mail e senha do painel da InMotion Studio.</p>
+      <h1>Admin Access</h1>
+      <p>Sign in with your InMotion Studio admin email and password.</p>
 
       <form id="loginForm">
         <div class="field">
-          <label for="loginEmail">E-mail</label>
+          <label for="loginEmail">Email</label>
           <input id="loginEmail" type="email" class="input" placeholder="c.inmotion.design@gmail.com" required />
         </div>
         <div class="field">
-          <label for="loginPassword">Senha</label>
+          <label for="loginPassword">Password</label>
           <input id="loginPassword" type="password" class="input" placeholder="••••••••" required />
         </div>
         <div id="loginError" class="feedback error hidden" style="margin: 0 0 14px;"></div>
-        <button type="submit" id="loginBtn" class="btn btn-accent btn-full">Entrar no Painel</button>
+        <button type="submit" id="loginBtn" class="btn btn-accent btn-full">Sign In</button>
       </form>
     </div>
   </section>
@@ -427,11 +427,11 @@
         </div>
 
         <div class="header-actions">
-          <a href="https://blayk11.github.io/" target="_blank" rel="noopener noreferrer" class="btn">Ver Site ↗</a>
+          <a href="https://blayk11.github.io/" target="_blank" rel="noopener noreferrer" class="btn">View Site ↗</a>
           <a href="https://inmotionstudio.netlify.app/admin" target="_blank" rel="noopener noreferrer" class="btn">InMotion Admin ↗</a>
-          <button type="button" id="resetBtn" class="btn">Restaurar Padrão</button>
-          <button type="button" id="saveBtn" class="btn btn-accent">Salvar no Site</button>
-          <button type="button" id="logoutBtn" class="btn">Sair</button>
+          <button type="button" id="resetBtn" class="btn">Reset Defaults</button>
+          <button type="button" id="saveBtn" class="btn btn-accent">Save &amp; Publish</button>
+          <button type="button" id="logoutBtn" class="btn">Sign Out</button>
         </div>
       </div>
     </header>
@@ -440,20 +440,20 @@
       <div id="feedbackBox" class="feedback hidden"></div>
 
       <nav class="tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="projects">Projetos Web (Mural)</button>
-        <button type="button" class="tab-btn" data-tab="videos">Vídeos &amp; Tags</button>
-        <button type="button" class="tab-btn" data-tab="hero">Hero &amp; Perfil</button>
-        <button type="button" class="tab-btn" data-tab="contact">Contato &amp; Links</button>
+        <button type="button" class="tab-btn active" data-tab="projects">Web Projects</button>
+        <button type="button" class="tab-btn" data-tab="videos">Videos &amp; Tags</button>
+        <button type="button" class="tab-btn" data-tab="hero">Hero &amp; Profile</button>
+        <button type="button" class="tab-btn" data-tab="contact">Contact &amp; Links</button>
       </nav>
 
       <!-- TAB 1: PROJECTS -->
       <section id="tab-projects" class="panel">
         <div class="panel-head">
           <div>
-            <h2>Mural de Projetos (<span id="projectCount">0</span>)</h2>
-            <p>A ordem abaixo define exatamente a sequência no <strong>blayk11.github.io</strong>. Você pode subir prints novos direto para o Supabase Storage.</p>
+            <h2>Web Projects Wall (<span id="projectCount">0</span>)</h2>
+            <p>The order below controls the exact grid sequence on <strong>blayk11.github.io</strong>. Upload screenshots straight to Supabase Storage.</p>
           </div>
-          <button type="button" id="addProjectBtn" class="btn btn-accent">+ Adicionar Projeto</button>
+          <button type="button" id="addProjectBtn" class="btn btn-accent">+ Add Project</button>
         </div>
         <div id="projectsList"></div>
       </section>
@@ -462,26 +462,32 @@
       <section id="tab-videos" class="panel hidden">
         <div class="panel-head">
           <div>
-            <h2>Vídeos &amp; Tags (Sincronizado com InMotion Studio)</h2>
-            <p>Edite IDs, <strong>Tags (pílulas)</strong>, títulos, descrições e ordem dos Shorts e Vídeos Longos — atualiza os dois sites ao mesmo tempo.</p>
+            <h2>Videos &amp; Tags (Synced with InMotion Studio)</h2>
+            <p>Edit YouTube IDs, <strong>Tags (pills)</strong>, titles, descriptions, and order for Featured, Shorts, and Long-Form videos — updates both sites live.</p>
           </div>
         </div>
 
         <div class="item-card" style="margin-bottom:22px;">
           <div class="item-top" style="margin-bottom:12px;">
-            <span class="badge-num">DEMO ANTES / DEPOIS (HERO)</span>
+            <span class="badge-num">FEATURED HERO VIDEO</span>
           </div>
-          <div class="grid-3">
+          <div class="grid-2" style="margin-bottom:10px;">
             <div class="field" style="margin-bottom:0;">
-              <label for="vidHeroId">ID YouTube</label>
+              <label for="vidHeroId">YouTube ID</label>
               <input id="vidHeroId" type="text" class="input" />
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="vidHeroTitle">Título</label>
+              <label for="vidHeroTag">Tag / Pill (top-left badge on video)</label>
+              <input id="vidHeroTag" type="text" class="input" placeholder="Featured Demo" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:0;">
+              <label for="vidHeroTitle">Title</label>
               <input id="vidHeroTitle" type="text" class="input" />
             </div>
             <div class="field" style="margin-bottom:0;">
-              <label for="vidHeroCaption">Legenda</label>
+              <label for="vidHeroCaption">Caption</label>
               <input id="vidHeroCaption" type="text" class="input" />
             </div>
           </div>
@@ -490,18 +496,18 @@
         <div class="panel-head" style="padding-bottom:12px;margin-bottom:14px;">
           <div>
             <h2 style="font-size:1rem;">Shorts / Reels (9:16) — <span id="shortsAdminCount">0</span></h2>
-            <p>Use o campo <strong>Tag</strong> para definir a etiqueta que aparece no vídeo (ex: <code>Motion Graphics</code>, <code>Short-Form</code>, <code>UI Demo</code>).</p>
+            <p>Leave <strong>Tag</strong> blank to default to order number (<code>01</code>, <code>02</code>...), or set a custom pill (e.g. <code>Motion Graphics</code>, <code>Short-Form</code>).</p>
           </div>
-          <button type="button" id="addShortBtn" class="btn btn-accent">+ Adicionar Short</button>
+          <button type="button" id="addShortBtn" class="btn btn-accent">+ Add Short</button>
         </div>
         <div id="shortsAdminList" style="margin-bottom:28px;"></div>
 
         <div class="panel-head" style="padding-bottom:12px;margin-bottom:14px;">
           <div>
-            <h2 style="font-size:1rem;">Vídeos Longos / YouTube (16:9) — <span id="longAdminCount">0</span></h2>
-            <p>Use o campo <strong>Tag / Eyebrow</strong> para definir a etiqueta (ex: <code>YouTube · 16:9</code>, <code>Long-Form · Motion</code>).</p>
+            <h2 style="font-size:1rem;">Long-Form YouTube (16:9) — <span id="longAdminCount">0</span></h2>
+            <p>Set <strong>Tag / Pill</strong> (e.g. <code>YouTube · 16:9</code>, <code>Long-Form · Motion</code>) — leave blank to default to order number.</p>
           </div>
-          <button type="button" id="addLongBtn" class="btn btn-accent">+ Adicionar Vídeo Longo</button>
+          <button type="button" id="addLongBtn" class="btn btn-accent">+ Add Long-Form</button>
         </div>
         <div id="longAdminList"></div>
       </section>
@@ -510,59 +516,59 @@
       <section id="tab-hero" class="panel hidden">
         <div class="panel-head">
           <div>
-            <h2>Hero &amp; Card de Perfil (EN)</h2>
-            <p>Textos principais em inglês exibidos na entrada do portfólio.</p>
+            <h2>Hero &amp; Profile Card (EN)</h2>
+            <p>Main English copy displayed at the top of the portfolio (the public PT toggle continues working automatically).</p>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="heroEyebrow">Eyebrow (topo)</label>
+            <label for="heroEyebrow">Eyebrow (top line)</label>
             <input id="heroEyebrow" type="text" class="input" />
           </div>
           <div class="field">
-            <label for="statusLabel">Badge de disponibilidade (ex: Available)</label>
+            <label for="statusLabel">Availability badge (e.g. Available)</label>
             <input id="statusLabel" type="text" class="input" />
           </div>
         </div>
 
         <div class="field">
-          <label for="heroHeadline">Headline principal (use &lt;span class="accent-text"&gt;...&lt;/span&gt; para o salmão)</label>
+          <label for="heroHeadline">Main Headline (wrap salmon highlight in &lt;span class="accent-text"&gt;...&lt;/span&gt;)</label>
           <input id="heroHeadline" type="text" class="input" />
         </div>
 
         <div class="field">
-          <label for="heroSub">Subtítulo do Hero</label>
+          <label for="heroSub">Hero Subtitle</label>
           <textarea id="heroSub" class="textarea"></textarea>
         </div>
 
         <div class="grid-2" id="metricsEditor" style="margin-top: 18px;"></div>
       </section>
 
-      <!-- TAB 3: CONTACT -->
+      <!-- TAB 4: CONTACT -->
       <section id="tab-contact" class="panel hidden">
         <div class="panel-head">
           <div>
-            <h2>Contato &amp; Links Oficiais</h2>
-            <p>Links usados nos botões do Hero, seção de Contato e Rodapé. (Os vídeos continuam sendo gerenciados no InMotion Admin.)</p>
+            <h2>Contact &amp; Official Links</h2>
+            <p>Links used across the Hero, Contact section, and Footer.</p>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="field">
-            <label for="contactEmail">E-mail de contato</label>
+            <label for="contactEmail">Contact Email</label>
             <input id="contactEmail" type="email" class="input" />
           </div>
           <div class="field">
-            <label for="studioIg">Instagram do Estúdio (handle)</label>
+            <label for="studioIg">Studio Instagram (handle)</label>
             <input id="studioIg" type="text" class="input" placeholder="@c.inmotion.studio" />
           </div>
           <div class="field">
-            <label for="personalIg">Instagram Pessoal (handle)</label>
+            <label for="personalIg">Personal Instagram (handle)</label>
             <input id="personalIg" type="text" class="input" placeholder="@blayk11" />
           </div>
           <div class="field">
-            <label for="videoSiteUrl">URL do Site de Vídeo &amp; Motion</label>
+            <label for="videoSiteUrl">Video &amp; Motion Site URL</label>
             <input id="videoSiteUrl" type="url" class="input" />
           </div>
         </div>
@@ -571,6 +577,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=2"></script>
+  <script src="admin.js?v=3"></script>
 </body>
 </html>

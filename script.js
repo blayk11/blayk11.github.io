@@ -146,15 +146,21 @@ async function syncInMotionVideos() {
     const cfg = mainRow?.config;
     if (!cfg || typeof cfg !== 'object') return;
 
-    // 1. Hero Before/After Demo
+    // 1. Hero Featured Video
     if (cfg.heroVideoId) {
       const heroCard = document.getElementById('heroDemoCard');
       const heroTitle = document.getElementById('heroDemoTitle');
       const heroCaption = document.getElementById('heroDemoCaption');
+      const heroPill = heroCard?.querySelector('.video-pill');
       const heroImg = heroCard?.querySelector('img');
       if (heroCard) {
         heroCard.dataset.videoId = cfg.heroVideoId;
-        heroCard.dataset.videoTitle = cfg.heroVideoTitle || 'Raw Reel vs Edited — Demo Edit';
+        heroCard.dataset.videoTitle = cfg.heroVideoTitle || 'Featured Demo';
+      }
+      if (heroPill) {
+        heroPill.textContent = (cfg.heroVideoTag && cfg.heroVideoTag.trim())
+          ? cfg.heroVideoTag.trim()
+          : 'Featured Demo';
       }
       if (heroTitle && cfg.heroVideoTitle) heroTitle.textContent = cfg.heroVideoTitle;
       if (heroCaption && cfg.heroVideoCaption) heroCaption.textContent = cfg.heroVideoCaption;
@@ -257,7 +263,9 @@ async function syncInMotionVideos() {
 
           const pill = document.createElement('span');
           pill.className = 'video-pill';
-          pill.textContent = item.eyebrow || 'YouTube · 16:9';
+          pill.textContent = (item.eyebrow && item.eyebrow.trim())
+            ? item.eyebrow.trim()
+            : String(idx + 1).padStart(2, '0');
 
           const play = document.createElement('span');
           play.className = 'play-btn';

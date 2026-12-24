@@ -196,7 +196,7 @@ async function loadPortfolioConfig() {
     .in('id', ['portfolio', 'main']);
 
   if (error) {
-    showFeedback('error', `Erro ao carregar do Supabase: ${error.message}`);
+    showFeedback('error', `Failed to load from Supabase: ${error.message}`);
     return;
   }
 
@@ -243,14 +243,14 @@ async function uploadScreenshot(file, idx) {
   if (!file) return;
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
   const filePath = `github-portfolio/${Date.now()}-${safeName}`;
-  showFeedback('success', `Enviando print "${file.name}" para o Supabase Storage...`);
+  showFeedback('success', `Uploading "${file.name}" to Supabase Storage...`);
 
   const { error: uploadError } = await sb.storage
     .from(STORAGE_BUCKET)
     .upload(filePath, file, { cacheControl: '3600', upsert: true });
 
   if (uploadError) {
-    showFeedback('error', `Falha no upload: ${uploadError.message}`);
+    showFeedback('error', `Upload failed: ${uploadError.message}`);
     return;
   }
 
@@ -258,7 +258,7 @@ async function uploadScreenshot(file, idx) {
   if (data?.publicUrl) {
     state.projects[idx].image = data.publicUrl;
     renderProjects();
-    showFeedback('success', 'Print enviado! Clique em "Salvar no Site" para publicar.');
+    showFeedback('success', 'Screenshot uploaded! Click "Save & Publish" to push live.');
   }
 }
 
@@ -279,14 +279,14 @@ function renderProjects() {
         <div class="item-pos">
           <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
           <label style="font-size:0.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
-            Posição:
+            Position:
             <select class="select pos-select" data-action="pos">${posOptions}</select>
           </label>
         </div>
         <div style="display:flex;gap:6px;">
-          <button type="button" class="btn btn-icon" data-action="up" ${idx === 0 ? 'disabled' : ''} title="Mover para cima">↑</button>
-          <button type="button" class="btn btn-icon" data-action="down" ${idx === state.projects.length - 1 ? 'disabled' : ''} title="Mover para baixo">↓</button>
-          <button type="button" class="btn btn-icon btn-danger" data-action="delete" title="Remover">✕</button>
+          <button type="button" class="btn btn-icon" data-action="up" ${idx === 0 ? 'disabled' : ''} title="Move up">↑</button>
+          <button type="button" class="btn btn-icon" data-action="down" ${idx === state.projects.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
+          <button type="button" class="btn btn-icon btn-danger" data-action="delete" title="Remove">✕</button>
         </div>
       </div>
 
@@ -294,7 +294,7 @@ function renderProjects() {
         <div class="thumb-box">
           <img src="${proj.image || ''}" alt="${(proj.title || '').replace(/"/g, '&quot;')}" />
           <label class="thumb-upload">
-            Subir Print
+            Upload Screenshot
             <input type="file" accept="image/*" data-action="upload" />
           </label>
         </div>
@@ -302,11 +302,11 @@ function renderProjects() {
         <div>
           <div class="grid-3">
             <div class="field">
-              <label>Título</label>
+              <label>Title</label>
               <input type="text" class="input" data-field="title" value="${(proj.title || '').replace(/"/g, '&quot;')}" />
             </div>
             <div class="field">
-              <label>Categoria (Filtro)</label>
+              <label>Category (Filter)</label>
               <select class="select" data-field="category">
                 <option value="landing" ${proj.category === 'landing' ? 'selected' : ''}>Landing Pages</option>
                 <option value="brand" ${proj.category === 'brand' ? 'selected' : ''}>Brand &amp; Studio</option>
@@ -314,24 +314,24 @@ function renderProjects() {
               </select>
             </div>
             <div class="field">
-              <label>Tag (ex: Brand Identity)</label>
+              <label>Tag (e.g. Brand Identity)</label>
               <input type="text" class="input" data-field="tag" value="${(proj.tag || '').replace(/"/g, '&quot;')}" />
             </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label>URL do site ao vivo</label>
+              <label>Live URL</label>
               <input type="url" class="input" data-field="url" value="${(proj.url || '').replace(/"/g, '&quot;')}" />
             </div>
             <div class="field">
-              <label>URL ou caminho do print</label>
+              <label>Screenshot URL or path</label>
               <input type="text" class="input" data-field="image" value="${(proj.image || '').replace(/"/g, '&quot;')}" />
             </div>
           </div>
 
           <div class="field" style="margin-bottom:0;">
-            <label>Descrição curta (1 linha em inglês)</label>
+            <label>Short Description (1 line)</label>
             <input type="text" class="input" data-field="description" value="${(proj.description || '').replace(/"/g, '&quot;')}" />
           </div>
         </div>
@@ -383,11 +383,11 @@ function renderHeroAndContact() {
     box.innerHTML = `
       <div class="grid-2">
         <div class="field" style="margin-bottom:0;">
-          <label>Métrica #${idx + 1} (valor)</label>
+          <label>Metric #${idx + 1} (Value)</label>
           <input type="text" class="input" data-m-val="${idx}" value="${(m.value || '').replace(/"/g, '&quot;')}" />
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Legenda</label>
+          <label>Label</label>
           <input type="text" class="input" data-m-lbl="${idx}" value="${(m.label || '').replace(/"/g, '&quot;')}" />
         </div>
       </div>
@@ -422,6 +422,7 @@ function moveVideoItem(listKey, from, to) {
 function renderVideos() {
   if (!mainStudioConfig) return;
   document.getElementById('vidHeroId').value = mainStudioConfig.heroVideoId || '';
+  document.getElementById('vidHeroTag').value = mainStudioConfig.heroVideoTag || '';
   document.getElementById('vidHeroTitle').value = mainStudioConfig.heroVideoTitle || '';
   document.getElementById('vidHeroCaption').value = mainStudioConfig.heroVideoCaption || '';
 
@@ -439,7 +440,7 @@ function renderVideos() {
         <div class="item-pos">
           <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
           <label style="font-size:0.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
-            Posição: <select class="select pos-select" data-act="pos">${posOpts}</select>
+            Position: <select class="select pos-select" data-act="pos">${posOpts}</select>
           </label>
         </div>
         <div style="display:flex;gap:6px;">
@@ -450,21 +451,21 @@ function renderVideos() {
       </div>
       <div class="grid-2" style="margin-bottom:10px;">
         <div class="field" style="margin-bottom:0;">
-          <label>ID YouTube</label>
+          <label>YouTube ID</label>
           <input type="text" class="input" data-f="id" value="${(item.id || '').replace(/"/g, '&quot;')}" />
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Tag (pílula no topo do vídeo)</label>
-          <input type="text" class="input" data-f="tag" placeholder="Motion Graphics" value="${(item.tag || '').replace(/"/g, '&quot;')}" />
+          <label>Tag / Pill (blank = ${String(idx + 1).padStart(2, '0')})</label>
+          <input type="text" class="input" data-f="tag" placeholder="${String(idx + 1).padStart(2, '0')} or Motion Graphics" value="${(item.tag || '').replace(/"/g, '&quot;')}" />
         </div>
       </div>
       <div class="grid-2">
         <div class="field" style="margin-bottom:0;">
-          <label>Título</label>
+          <label>Title</label>
           <input type="text" class="input" data-f="title" value="${(item.title || '').replace(/"/g, '&quot;')}" />
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Descrição curta</label>
+          <label>Short Description</label>
           <input type="text" class="input" data-f="meta" value="${(item.meta || '').replace(/"/g, '&quot;')}" />
         </div>
       </div>
@@ -501,7 +502,7 @@ function renderVideos() {
         <div class="item-pos">
           <span class="badge-num">#${String(idx + 1).padStart(2, '0')}</span>
           <label style="font-size:0.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
-            Posição: <select class="select pos-select" data-act="pos">${posOpts}</select>
+            Position: <select class="select pos-select" data-act="pos">${posOpts}</select>
           </label>
         </div>
         <div style="display:flex;gap:6px;">
@@ -512,20 +513,20 @@ function renderVideos() {
       </div>
       <div class="grid-3" style="margin-bottom:10px;">
         <div class="field" style="margin-bottom:0;">
-          <label>ID YouTube (16:9)</label>
+          <label>YouTube ID (16:9)</label>
           <input type="text" class="input" data-f="id" value="${(item.id || '').replace(/"/g, '&quot;')}" />
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Tag / Eyebrow</label>
+          <label>Tag / Pill (blank = ${String(idx + 1).padStart(2, '0')})</label>
           <input type="text" class="input" data-f="eyebrow" placeholder="YouTube · 16:9" value="${(item.eyebrow || '').replace(/"/g, '&quot;')}" />
         </div>
         <div class="field" style="margin-bottom:0;">
-          <label>Título</label>
+          <label>Title</label>
           <input type="text" class="input" data-f="title" value="${(item.title || '').replace(/"/g, '&quot;')}" />
         </div>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label>Descrição</label>
+        <label>Description</label>
         <input type="text" class="input" data-f="description" value="${(item.description || '').replace(/"/g, '&quot;')}" />
       </div>
     `;
@@ -574,6 +575,7 @@ function renderAll() {
 // Bind hero video inputs
 [
   ['vidHeroId', 'heroVideoId'],
+  ['vidHeroTag', 'heroVideoTag'],
   ['vidHeroTitle', 'heroVideoTitle'],
   ['vidHeroCaption', 'heroVideoCaption'],
 ].forEach(([elId, key]) => {
@@ -641,14 +643,14 @@ document.getElementById('addProjectBtn').addEventListener('click', () => {
 document.getElementById('resetBtn').addEventListener('click', () => {
   state = structuredClone(DEFAULT_PORTFOLIO_CONFIG);
   renderAll();
-  showFeedback('success', 'Valores restaurados para o padrão. Clique em "Salvar no Site" para publicar.');
+  showFeedback('success', 'Defaults restored. Click "Save & Publish" to push live.');
 });
 
 // Save to Supabase (id = 'portfolio' in studio_settings)
 document.getElementById('saveBtn').addEventListener('click', async () => {
   const saveBtn = document.getElementById('saveBtn');
   saveBtn.disabled = true;
-  saveBtn.textContent = 'Salvando...';
+  saveBtn.textContent = 'Saving...';
   clearFeedback();
 
   try {
@@ -683,12 +685,12 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
       videosDirty = false;
     }
 
-    showFeedback('success', 'Alterações salvas e publicadas ao vivo nos dois sites!');
+    showFeedback('success', 'Saved & published live to both sites!');
   } catch (err) {
-    showFeedback('error', `Erro ao salvar no Supabase: ${err?.message || err}`);
+    showFeedback('error', `Failed to save to Supabase: ${err?.message || err}`);
   } finally {
     saveBtn.disabled = false;
-    saveBtn.textContent = 'Salvar no Site';
+    saveBtn.textContent = 'Save & Publish';
   }
 });
 
@@ -696,7 +698,7 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   loginBtn.disabled = true;
-  loginBtn.textContent = 'Entrando...';
+  loginBtn.textContent = 'Signing in...';
   loginError.classList.add('hidden');
 
   try {
@@ -704,23 +706,23 @@ loginForm.addEventListener('submit', async (e) => {
     const password = document.getElementById('loginPassword').value;
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
     if (error) {
-      loginError.textContent = 'E-mail ou senha inválidos.';
+      loginError.textContent = 'Invalid email or password.';
       loginError.classList.remove('hidden');
       return;
     }
     if (!isAdminEmail(data.user?.email)) {
       await sb.auth.signOut();
-      loginError.textContent = 'Este e-mail não tem permissão de administrador.';
+      loginError.textContent = 'This email does not have admin access.';
       loginError.classList.remove('hidden');
       return;
     }
     enterAdmin();
   } catch {
-    loginError.textContent = 'Falha ao conectar no Supabase.';
+    loginError.textContent = 'Failed to connect to Supabase.';
     loginError.classList.remove('hidden');
   } finally {
     loginBtn.disabled = false;
-    loginBtn.textContent = 'Entrar no Painel';
+    loginBtn.textContent = 'Sign In';
   }
 });
 
