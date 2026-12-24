@@ -633,16 +633,18 @@ if (portraitWrap) {
   });
 }
 
-// Clean once-only scroll reveal for sections and cards
+// Clean once-only scroll-build reveal for sections and cards
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll(
-    '.section-head, .work-card, .video-showcase, .channels-marquee-wrap, .service-card, .contact-box'
+    '.section-head, .work-card, .video-featured, .shorts-carousel-head, .shorts-track, .longform-section, .channels-marquee-wrap, .service-card, .contact-box'
   );
   revealTargets.forEach((el, idx) => {
     el.classList.add('reveal-ready');
-    if (el.classList.contains('work-card') || el.classList.contains('service-card')) {
-      el.style.setProperty('--reveal-delay', `${(idx % 3) * 55}ms`);
+    if (el.classList.contains('work-card')) {
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 85}ms`);
+    } else if (el.classList.contains('service-card')) {
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 80}ms`);
     }
   });
 
@@ -655,7 +657,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    { threshold: 0.14, rootMargin: '0px 0px -10% 0px' }
   );
 
   revealTargets.forEach((el) => observer.observe(el));

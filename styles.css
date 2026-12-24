@@ -77,51 +77,93 @@ a {
   }
 }
 
-/* Cinema-grade entrance & scroll reveal motion */
+/* Cinema-grade entrance & scroll-build motion */
 @keyframes heroRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 34px, 0) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .hero-copy > *,
 .hero-card {
-  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-copy > :nth-child(1) { animation-delay: 0.04s; }
-.hero-copy > :nth-child(2) { animation-delay: 0.11s; }
-.hero-copy > :nth-child(3) { animation-delay: 0.18s; }
-.hero-copy > :nth-child(4) { animation-delay: 0.25s; }
-.hero-copy > :nth-child(5) { animation-delay: 0.32s; }
-.hero-card { animation-delay: 0.22s; }
+.hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.14s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.34s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.44s; }
+.hero-card { animation-delay: 0.26s; }
 
 .reveal-ready {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 44px, 0) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
 }
 
 .reveal-ready.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.section-head {
+  position: relative;
+}
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s;
+}
+
+.section-head.is-visible::after {
+  transform: scaleX(1);
+}
+
+@keyframes availableGlow {
+  0%, 62%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 168, 150, 0);
+    filter: brightness(1);
+  }
+  76% {
+    box-shadow: 0 0 18px 4px rgba(255, 168, 150, 0.65), 0 0 34px 8px rgba(255, 168, 150, 0.25);
+    filter: brightness(1.08);
+  }
+  88% {
+    box-shadow: 0 0 8px 2px rgba(255, 168, 150, 0.28);
+    filter: brightness(1.02);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg-motif svg,
   .hero-copy > *,
-  .hero-card {
+  .hero-card,
+  .status-pill {
     animation: none !important;
   }
   .reveal-ready {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .section-head::after {
+    transform: scaleX(1) !important;
     transition: none !important;
   }
 }
@@ -467,6 +509,7 @@ h1 {
   color: #0B0B0C;
   background: var(--accent);
   font-weight: 600;
+  animation: availableGlow 3s ease-in-out infinite;
 }
 
 .hero-card-facts {
