@@ -126,7 +126,7 @@ const INMOTION_SUPABASE_ANON = 'sb_publishable_WFzg1LsHtHIe_3Wo96LoSg_UkJqsoym';
 async function syncInMotionVideos() {
   try {
     const res = await fetch(
-      `${INMOTION_SUPABASE_URL}/rest/v1/studio_settings?select=id,config&id=in.(main,portfolio)`,
+      `${INMOTION_SUPABASE_URL}/rest/v1/studio_settings?select=config&id=eq.main`,
       {
         headers: {
           apikey: INMOTION_SUPABASE_ANON,
@@ -136,15 +136,12 @@ async function syncInMotionVideos() {
     );
     if (!res.ok) return;
     const rows = await res.json();
-    const mainRow = rows?.find((r) => r.id === 'main');
-    const portfolioRow = rows?.find((r) => r.id === 'portfolio');
-
-    if (portfolioRow?.config && typeof portfolioRow.config === 'object') {
-      applyPortfolioCmsConfig(portfolioRow.config);
-    }
-
-    const cfg = mainRow?.config;
+    const cfg = rows?.[0]?.config;
     if (!cfg || typeof cfg !== 'object') return;
+
+    if (cfg.githubPortfolio && typeof cfg.githubPortfolio === 'object') {
+      applyPortfolioCmsConfig(cfg.githubPortfolio);
+    }
 
     // 1. Hero Featured Video
     if (cfg.heroVideoId) {

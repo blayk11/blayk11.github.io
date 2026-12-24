@@ -192,28 +192,28 @@ function mergeConfig(saved) {
 async function loadPortfolioConfig() {
   const { data, error } = await sb
     .from('studio_settings')
-    .select('id, config')
-    .in('id', ['portfolio', 'main']);
+    .select('config')
+    .eq('id', 'main')
+    .maybeSingle();
 
   if (error) {
     showFeedback('error', `Failed to load from Supabase: ${error.message}`);
     return;
   }
 
-  const portfolioRow = data?.find((r) => r.id === 'portfolio');
-  const mainRow = data?.find((r) => r.id === 'main');
-
-  state = mergeConfig(portfolioRow?.config);
-  mainStudioConfig = mainRow?.config && typeof mainRow.config === 'object'
-    ? structuredClone(mainRow.config)
+  mainStudioConfig = data?.config && typeof data.config === 'object'
+    ? structuredClone(data.config)
     : {
         heroVideoId: 'hrPDWBNylc8',
+        heroVideoTag: 'Featured Demo',
         heroVideoTitle: 'Raw Reel vs Edited Reel — Demo Edit',
         heroVideoCaption: 'Raw vs edited talking-head demo — pacing, motion graphics, visual hooks, and sound design.',
         shortsSamples: [],
         longFormEnabled: true,
         longFormSamples: [],
       };
+
+  state = mergeConfig(mainStudioConfig.githubPortfolio);
 
   if (!Array.isArray(mainStudioConfig.shortsSamples)) mainStudioConfig.shortsSamples = [];
   if (!Array.isArray(mainStudioConfig.longFormSamples) || mainStudioConfig.longFormSamples.length === 0) {
@@ -646,7 +646,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
   showFeedback('success', 'Defaults restored. Click "Save & Publish" to push live.');
 });
 
-// Save to Supabase (id = 'portfolio' in studio_settings)
+// Save to Supabase inside existing id = 'main' row (passes studio_settings RLS)
 document.getElementById('saveBtn').addEventListener('click', async () => {
   const saveBtn = document.getElementById('saveBtn');
   saveBtn.disabled = true;
@@ -655,35 +655,30 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
 
   try {
     const now = new Date().toISOString();
-    const { error } = await sb.from('studio_settings').upsert(
-      {
-        id: 'portfolio',
-        config: state,
-        updated_at: now,
-      },
-      { onConflict: 'id' }
-    );
-    if (error) throw error;
+    const nextConfig = {
+      ...(mainStudioConfig || {}),
+      githubPortfolio: state,
+    };
 
-    if (videosDirty && mainStudioConfig) {
-      const firstLong = mainStudioConfig.longFormSamples?.[0];
-      if (firstLong) {
-        mainStudioConfig.longFormVideoId = firstLong.id || mainStudioConfig.longFormVideoId;
-        mainStudioConfig.longFormHeading = firstLong.title || mainStudioConfig.longFormHeading;
-        mainStudioConfig.longFormEyebrow = firstLong.eyebrow || mainStudioConfig.longFormEyebrow;
-        mainStudioConfig.longFormDescription = firstLong.description || mainStudioConfig.longFormDescription;
-      }
-      const { error: vidErr } = await sb.from('studio_settings').upsert(
-        {
-          id: 'main',
-          config: mainStudioConfig,
-          updated_at: now,
-        },
-        { onConflict: 'id' }
-      );
-      if (vidErr) throw vidErr;
-      videosDirty = false;
+    const firstLong = nextConfig.longFormSamples?.[0];
+    if (firstLong) {
+      nextConfig.longFormVideoId = firstLong.id || nextConfig.longFormVideoId;
+      nextConfig.longFormHeading = firstLong.title || nextConfig.longFormHeading;
+      nextConfig.longFormEyebrow = firstLong.eyebrow || nextConfig.longFormEyebrow;
+      nextConfig.longFormDescription = firstLong.description || nextConfig.longFormDescription;
     }
+
+    const { error } = await sb
+      .from('studio_settings')
+      .update({
+        config: nextConfig,
+        updated_at: now,
+      })
+      .eq('id', 'main');
+
+    if (error) throw error;
+    mainStudioConfig = nextConfig;
+    videosDirty = false;
 
     showFeedback('success', 'Saved & published live to both sites!');
   } catch (err) {
