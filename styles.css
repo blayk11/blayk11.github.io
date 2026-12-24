@@ -62,6 +62,70 @@ a {
   z-index: 0;
 }
 
+.bg-motif svg {
+  animation: motifDrift 26s ease-in-out infinite alternate;
+  transform-origin: 76% 24%;
+  will-change: transform;
+}
+
+@keyframes motifDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-16px, 14px, 0) scale(1.035) rotate(3deg);
+  }
+}
+
+/* Cinema-grade entrance & scroll reveal motion */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-copy > *,
+.hero-card {
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-copy > :nth-child(1) { animation-delay: 0.04s; }
+.hero-copy > :nth-child(2) { animation-delay: 0.11s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.18s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.25s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.32s; }
+.hero-card { animation-delay: 0.22s; }
+
+.reveal-ready {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1), transform 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-motif svg,
+  .hero-copy > *,
+  .hero-card {
+    animation: none !important;
+  }
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 main, header, footer {
   position: relative;
   z-index: 1;
@@ -341,6 +405,14 @@ h1 {
   border: 2px solid #0B0B0C;
   box-shadow: 0 0 0 1.5px rgba(255, 168, 150, 0.38);
   background: #0B0B0C;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portrait-wrap:hover,
+.portrait-wrap.is-zoomed {
+  box-shadow: 0 0 0 2px rgba(255, 168, 150, 0.78), 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 .portrait-img {
@@ -348,6 +420,20 @@ h1 {
   height: 100%;
   object-fit: cover;
   display: block;
+  transform-origin: 50% 50%;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .portrait-wrap:hover .portrait-img {
+    transform: scale(1.94) translate3d(-7%, -19%, 0);
+  }
+}
+
+.portrait-wrap.is-zoomed .portrait-img {
+  transform: scale(1.94) translate3d(-7%, -19%, 0);
 }
 
 .hero-card-top {

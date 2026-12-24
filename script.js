@@ -618,3 +618,45 @@ try {
   const savedLang = localStorage.getItem('blayk11_lang');
   if (savedLang === 'pt') applyLanguage('pt');
 } catch {}
+
+// Subtle portrait zoom tap-toggle for touch devices (hover handles desktop)
+const portraitWrap = document.querySelector('.portrait-wrap');
+if (portraitWrap) {
+  portraitWrap.addEventListener('click', (e) => {
+    e.stopPropagation();
+    portraitWrap.classList.toggle('is-zoomed');
+  });
+  document.addEventListener('click', (e) => {
+    if (!portraitWrap.contains(e.target)) {
+      portraitWrap.classList.remove('is-zoomed');
+    }
+  });
+}
+
+// Clean once-only scroll reveal for sections and cards
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .work-card, .video-showcase, .channels-marquee-wrap, .service-card, .contact-box'
+  );
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal-ready');
+    if (el.classList.contains('work-card') || el.classList.contains('service-card')) {
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 55}ms`);
+    }
+  });
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+  );
+
+  revealTargets.forEach((el) => observer.observe(el));
+}
