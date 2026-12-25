@@ -1180,6 +1180,18 @@ h2 {
 .service-card p {
   font-size: 0.89rem;
   color: var(--muted);
+  flex: 1;
+}
+
+.service-price {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
 }
 
 /* Contact */

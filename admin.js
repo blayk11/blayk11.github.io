@@ -6,16 +6,42 @@ const ADMIN_EMAILS = ['blayk11@gmail.com', 'c.inmotion.design@gmail.com'];
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
 const DEFAULT_PORTFOLIO_CONFIG = {
-  heroEyebrow: 'BRAZIL (UTC-3) · FULL US TIMEZONE OVERLAP',
+  heroEyebrow: 'BRAZIL (UTC-3) · US EAST & EUROPE OVERLAP',
   heroHeadline: 'Video, motion &amp; landing pages <span class="accent-text">built to sell.</span>',
   heroSub:
-    "I'm <strong>César Nascimento</strong>, founder of InMotion Studio. I craft short-form and long-form video edits, clean motion graphics, and fast landing pages — using a custom AI-accelerated workflow built for speed and visual consistency.",
+    "I'm <strong>César Nascimento</strong>, founder of InMotion Studio. I craft short-form and long-form video edits, clean motion graphics, and fast landing pages — built for tight pacing, visual polish, and reliable 12h/24h delivery.",
   statusLabel: 'Available',
   metrics: [
     { value: '12H', label: 'Short-form & motion' },
     { value: '24H', label: 'Long-form YouTube' },
     { value: '4–8 / DAY', label: 'Daily Shorts capacity' },
     { value: '14 LIVE', label: 'Landing pages, brands & apps' },
+  ],
+  services: [
+    {
+      time: '12H TURNAROUND',
+      title: 'Short-Form Video & Motion',
+      description: 'Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, custom motion graphics, and sound design delivered in 12 hours.',
+      price: 'From $75 / cut',
+    },
+    {
+      time: '24H TURNAROUND',
+      title: 'Long-Form YouTube',
+      description: 'Full YouTube videos edited for retention, structure, B-roll rhythm, and motion graphics — turned around in 24 hours without endless meetings.',
+      price: 'From $280 / video',
+    },
+    {
+      time: 'DESIGN + CODE',
+      title: 'Landing Pages & Brand Sites',
+      description: 'Fast, responsive marketing pages, visual identity lookbooks, and studio sites designed to make your offer clear and easy to buy.',
+      price: 'From $490 · 3–5 days',
+    },
+    {
+      time: 'CUSTOM SCOPE',
+      title: 'Web Apps & Interactive Tools',
+      description: 'Custom browser tools, dashboards, SaaS interfaces, and interactive utilities engineered from scratch to fit your workflow.',
+      price: 'From $950 · Custom scope',
+    },
   ],
   contactEmail: 'c.inmotion.design@gmail.com',
   studioIg: '@c.inmotion.studio',
@@ -185,6 +211,7 @@ function mergeConfig(saved) {
     ...base,
     ...saved,
     metrics: Array.isArray(saved.metrics) && saved.metrics.length === 4 ? saved.metrics : base.metrics,
+    services: Array.isArray(saved.services) && saved.services.length === 4 ? saved.services : base.services,
     projects: Array.isArray(saved.projects) && saved.projects.length > 0 ? saved.projects : base.projects,
   };
 }
@@ -402,6 +429,53 @@ function renderHeroAndContact() {
     });
     metricsEditor.appendChild(box);
   });
+
+  const servicesEditor = document.getElementById('servicesEditor');
+  if (servicesEditor) {
+    servicesEditor.innerHTML = '';
+    state.services.forEach((svc, idx) => {
+      const box = document.createElement('div');
+      box.className = 'item-card';
+      box.style.marginBottom = '0';
+      box.innerHTML = `
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>Card #${idx + 1} Kicker</label>
+            <input type="text" class="input" data-s-time="${idx}" value="${(svc.time || '').replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Starting Price</label>
+            <input type="text" class="input" data-s-price="${idx}" value="${(svc.price || '').replace(/"/g, '&quot;')}" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Title</label>
+          <input type="text" class="input" data-s-title="${idx}" value="${(svc.title || '').replace(/"/g, '&quot;')}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Description</label>
+          <input type="text" class="input" data-s-desc="${idx}" value="${(svc.description || '').replace(/"/g, '&quot;')}" />
+        </div>
+      `;
+      box.querySelector(`[data-s-time="${idx}"]`).addEventListener('input', (e) => {
+        state.services[idx].time = e.target.value;
+        clearFeedback();
+      });
+      box.querySelector(`[data-s-price="${idx}"]`).addEventListener('input', (e) => {
+        state.services[idx].price = e.target.value;
+        clearFeedback();
+      });
+      box.querySelector(`[data-s-title="${idx}"]`).addEventListener('input', (e) => {
+        state.services[idx].title = e.target.value;
+        clearFeedback();
+      });
+      box.querySelector(`[data-s-desc="${idx}"]`).addEventListener('input', (e) => {
+        state.services[idx].description = e.target.value;
+        clearFeedback();
+      });
+      servicesEditor.appendChild(box);
+    });
+  }
 
   document.getElementById('contactEmail').value = state.contactEmail || '';
   document.getElementById('studioIg').value = state.studioIg || '';

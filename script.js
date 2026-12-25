@@ -495,6 +495,29 @@ function applyPortfolioCmsConfig(pcfg) {
     });
   }
 
+  if (Array.isArray(pcfg.services) && pcfg.services.length === 4) {
+    const svcEls = document.querySelectorAll('.service-card[data-service-idx]');
+    pcfg.services.forEach((svc, i) => {
+      const card = svcEls[i];
+      if (!card) return;
+      const n = i + 1;
+      if (svc.time) I18N.en[`sv${n}_t`] = svc.time;
+      if (svc.title) I18N.en[`sv${n}_h`] = svc.title;
+      if (svc.description) I18N.en[`sv${n}_p`] = svc.description;
+      if (svc.price) I18N.en[`sv${n}_price`] = svc.price;
+      if (isEn) {
+        const tEl = card.querySelector('.service-time');
+        const hEl = card.querySelector('h3');
+        const pEl = card.querySelector('p');
+        const prEl = card.querySelector('.service-price');
+        if (tEl && svc.time) tEl.textContent = svc.time;
+        if (hEl && svc.title) hEl.textContent = svc.title;
+        if (pEl && svc.description) pEl.textContent = svc.description;
+        if (prEl && svc.price) prEl.textContent = svc.price;
+      }
+    });
+  }
+
   // Render projects mural in exact Admin order
   const workGrid = document.getElementById('workGrid');
   if (workGrid && Array.isArray(pcfg.projects) && pcfg.projects.length > 0) {
@@ -584,9 +607,9 @@ const I18N = {
     nav_services: 'Services',
     nav_contact: 'Contact',
     nav_cta: 'Get in Touch',
-    hero_eyebrow: 'BRAZIL (UTC-3) · FULL US TIMEZONE OVERLAP',
+    hero_eyebrow: 'BRAZIL (UTC-3) · US EAST & EUROPE OVERLAP',
     hero_h1: 'Video, motion &amp; landing pages <span class="accent-text">built to sell.</span>',
-    hero_sub: 'I\'m <strong>César Nascimento</strong>, founder of InMotion Studio. I craft short-form and long-form video edits, clean motion graphics, and fast landing pages — using a custom AI-accelerated workflow built for speed and visual consistency.',
+    hero_sub: 'I\'m <strong>César Nascimento</strong>, founder of InMotion Studio. I craft short-form and long-form video edits, clean motion graphics, and fast landing pages — built for tight pacing, visual polish, and reliable 12h/24h delivery.',
     hero_cta_email: 'Email Me',
     hero_cta_work: 'Explore Work',
     hero_cta_video: 'Video & Motion Site',
@@ -601,9 +624,9 @@ const I18N = {
     f1_k: 'Focus',
     f1_v: 'Video, Motion Graphics & Web',
     f2_k: 'Timezone',
-    f2_v: 'UTC-3 (US-friendly hours)',
+    f2_v: 'UTC-3 (US East & EU overlap)',
     f3_k: 'Workflow',
-    f3_v: 'Custom AI pipeline for speed',
+    f3_v: 'Direct & async · Zero meetings',
     f4_k: 'Personal IG',
     s1_kicker: '01 / SELECTED WEB WORK',
     s1_h2: 'Landing pages, brand sites & interactive tools.',
@@ -613,31 +636,36 @@ const I18N = {
     flt_product: 'Web Apps & Tools',
     s2_kicker: '02 / VIDEO, MOTION & CHANNELS',
     s2_h2: 'Built for pacing, motion, and daily scale.',
-    s2_desc: 'Years crafting short-form, long-form, and custom motion graphics across niches — powered by an AI-assisted workflow that keeps quality and visual polish consistent at high volume.',
+    s2_desc: 'Years crafting short-form, long-form, and custom motion graphics across niches — built for retention, sharp pacing, and consistent visual polish at high volume.',
     ch1_badge: 'OWN CHANNEL · ENGLISH',
-    ch1_desc: 'English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing with an AI-assisted workflow.',
+    ch1_desc: 'English-language YouTube Shorts channel built to test hooks, visual pacing, and high-volume daily publishing.',
     ch2_badge: 'OWN CHANNEL · PORTUGUESE',
     ch2_desc: 'Tech and AI channel in Portuguese focused on practical workflows, creative tools, and automation experiments.',
     ch3_badge: 'VIDEO & MOTION EDITING',
     ch3_desc: 'Dedicated async video editing and motion graphics site for creators, founders, and agencies — drop raw clips and get finished cuts back in 12h or 24h.',
     ch3_link: 'Visit inmotionstudio.netlify.app ↗',
-    s3_kicker: '03 / SERVICES & SPEED',
-    s3_h2: 'Fast turnaround. Consistent output. Zero fluff.',
+    s3_kicker: '03 / SERVICES & STARTING RATES',
+    s3_h2: 'Fast turnaround. Transparent rates. Zero fluff.',
+    s3_rate_cta: 'Video Rate Card & Checkout',
     sv1_t: '12H TURNAROUND',
-    sv1_h: 'Short-Form Video',
-    sv1_p: 'Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, motion accents, and sound design delivered in 12 hours.',
+    sv1_h: 'Short-Form Video & Motion',
+    sv1_p: 'Reels, TikToks, and YouTube Shorts edited for any niche — tight hooks, clean captions, custom motion graphics, and sound design delivered in 12 hours.',
+    sv1_price: 'From $75 / cut',
     sv2_t: '24H TURNAROUND',
-    sv2_h: 'Long-Form Video',
-    sv2_p: 'Full YouTube videos edited for retention, structure, and clean visual polish — turned around in 24 hours without endless back-and-forth.',
-    sv3_t: '4–8 SHORTS / DAY',
-    sv3_h: 'High-Volume Production',
-    sv3_p: 'Custom AI-accelerated workflow built to deliver 4 to 8 Shorts per day for a single client while keeping brand look and pacing consistent.',
-    sv4_t: 'DESIGN + BUILD',
-    sv4_h: 'Landing Pages & Sites',
-    sv4_p: 'Fast, responsive marketing pages, studio portfolios, and custom interactive web tools designed to make your offer clear and easy to buy.',
+    sv2_h: 'Long-Form YouTube',
+    sv2_p: 'Full YouTube videos edited for retention, structure, B-roll rhythm, and motion graphics — turned around in 24 hours without endless meetings.',
+    sv2_price: 'From $280 / video',
+    sv3_t: 'DESIGN + CODE',
+    sv3_h: 'Landing Pages & Brand Sites',
+    sv3_p: 'Fast, responsive marketing pages, visual identity lookbooks, and studio sites designed to make your offer clear and easy to buy.',
+    sv3_price: 'From $490 · 3–5 days',
+    sv4_t: 'CUSTOM SCOPE',
+    sv4_h: 'Web Apps & Interactive Tools',
+    sv4_p: 'Custom browser tools, dashboards, SaaS interfaces, and interactive utilities engineered from scratch to fit your workflow.',
+    sv4_price: 'From $950 · Custom scope',
     s4_kicker: '04 / CONTACT',
     s4_h2: 'Need sharper video edits or a landing page that converts?',
-    s4_p: 'Based in Brazil (UTC-3) with full US timezone overlap. Reach out directly by email or Instagram — fast replies, clear scope, no wasted meetings.',
+    s4_p: 'Based in Brazil (UTC-3) with strong US East Coast & European timezone overlap. Reach out directly by email or Instagram — fast replies, clear scope, no wasted meetings.',
     copy_btn: 'Copy',
     c_video_lbl: 'VIDEO & MOTION EDITING',
   },
@@ -647,9 +675,9 @@ const I18N = {
     nav_services: 'Serviços',
     nav_contact: 'Contato',
     nav_cta: 'Falar Comigo',
-    hero_eyebrow: 'BRASIL (UTC-3) · HORÁRIO COMPATÍVEL COM EUA E EUROPA',
+    hero_eyebrow: 'BRASIL (UTC-3) · FUSO COMPATÍVEL COM COSTA LESTE EUA & EUROPA',
     hero_h1: 'Vídeo, motion &amp; landing pages <span class="accent-text">feitas para vender.</span>',
-    hero_sub: 'Sou <strong>César Nascimento</strong>, fundador da InMotion Studio. Produzo edição de vídeos curtos e longos, motion graphics limpo e landing pages rápidas — com workflow próprio acelerado por IA para velocidade e consistência visual.',
+    hero_sub: 'Sou <strong>César Nascimento</strong>, fundador da InMotion Studio. Produzo edição de vídeos curtos e longos, motion graphics limpo e landing pages rápidas — com ritmo forte, acabamento visual e entrega confiável em 12h/24h.',
     hero_cta_email: 'Enviar E-mail',
     hero_cta_work: 'Ver Trabalhos',
     hero_cta_video: 'Site de Vídeo & Motion',
@@ -664,9 +692,9 @@ const I18N = {
     f1_k: 'Foco',
     f1_v: 'Vídeo, Motion Graphics & Web',
     f2_k: 'Fuso',
-    f2_v: 'UTC-3 (Full overlap EUA)',
+    f2_v: 'UTC-3 (Costa Leste EUA & EU)',
     f3_k: 'Workflow',
-    f3_v: 'Motor próprio com IA',
+    f3_v: 'Direto & assíncrono · Zero calls',
     f4_k: 'IG Pessoal',
     s1_kicker: '01 / TRABALHOS WEB SELECIONADOS',
     s1_h2: 'Landing pages, sites de marca & ferramentas interativas.',
@@ -676,31 +704,36 @@ const I18N = {
     flt_product: 'Web Apps & Ferramentas',
     s2_kicker: '02 / VÍDEO, MOTION & CANAIS',
     s2_h2: 'Ritmo, motion graphics e escala diária.',
-    s2_desc: 'Anos produzindo formato curto, longo e motion graphics sob medida em diversos nichos — com workflow assistido por IA que mantém acabamento visual consistente em alto volume.',
+    s2_desc: 'Anos produzindo formato curto, longo e motion graphics sob medida em diversos nichos — com foco em retenção, ritmo preciso e consistência visual em alto volume.',
     ch1_badge: 'CANAL PRÓPRIO · INGLÊS',
-    ch1_desc: 'Canal de YouTube Shorts em inglês criado para testar ganchos, ritmo visual e publicação diária em alto volume com workflow assistido por IA.',
+    ch1_desc: 'Canal de YouTube Shorts em inglês criado para testar ganchos, ritmo visual e publicação diária em alto volume.',
     ch2_badge: 'CANAL PRÓPRIO · PORTUGUÊS',
     ch2_desc: 'Canal de tecnologia e IA em português focado em workflows práticos, ferramentas criativas e automações.',
     ch3_badge: 'VÍDEO & MOTION GRAPHICS',
     ch3_desc: 'Site dedicado à edição de vídeo e motion graphics assíncrona para criadores, founders e agências — envie o bruto e receba pronto em 12h ou 24h.',
     ch3_link: 'Acessar inmotionstudio.netlify.app ↗',
-    s3_kicker: '03 / SERVIÇOS & VELOCIDADE',
-    s3_h2: 'Entrega rápida. Consistência visual. Sem enrolação.',
+    s3_kicker: '03 / SERVIÇOS & VALORES INICIAIS',
+    s3_h2: 'Entrega rápida. Valores claros. Sem enrolação.',
+    s3_rate_cta: 'Tabela de Vídeo & Checkout',
     sv1_t: 'ENTREGA EM 12H',
-    sv1_h: 'Vídeos Curtos',
-    sv1_p: 'Reels, TikToks e YouTube Shorts para qualquer nicho — gancho forte, legendas limpas, motion graphics e sound design entregues em 12 horas.',
+    sv1_h: 'Vídeos Curtos & Motion',
+    sv1_p: 'Reels, TikToks e YouTube Shorts para qualquer nicho — gancho forte, legendas limpas, motion graphics sob medida e sound design entregues em 12 horas.',
+    sv1_price: 'A partir de $75 / corte',
     sv2_t: 'ENTREGA EM 24H',
-    sv2_h: 'Vídeos Longos',
-    sv2_p: 'Vídeos completos para YouTube editados para retenção, narrativa e acabamento visual limpo — entregues em 24 horas sem reuniões infinitas.',
-    sv3_t: '4–8 SHORTS / DIA',
-    sv3_h: 'Produção em Alto Volume',
-    sv3_p: 'Workflow próprio acelerado por IA capaz de entregar de 4 a 8 Shorts por dia para um mesmo cliente mantendo identidade e ritmo consistentes.',
-    sv4_t: 'DESIGN + CÓDIGO',
-    sv4_h: 'Landing Pages & Sites',
-    sv4_p: 'Páginas de vendas rápidas e responsivas, sites de estúdio e web apps sob medida desenhados para deixar sua oferta clara e fácil de comprar.',
+    sv2_h: 'YouTube Longo',
+    sv2_p: 'Vídeos completos para YouTube editados para retenção, ritmo de B-roll e motion graphics — entregues em 24 horas sem reuniões infinitas.',
+    sv2_price: 'A partir de $280 / vídeo',
+    sv3_t: 'DESIGN + CÓDIGO',
+    sv3_h: 'Landing Pages & Sites de Marca',
+    sv3_p: 'Páginas de vendas rápidas e responsivas, lookbooks de identidade visual e sites de estúdio desenhados para deixar sua oferta clara e fácil de comprar.',
+    sv3_price: 'A partir de $490 · 3–5 dias',
+    sv4_t: 'ESCOPO SOB MEDIDA',
+    sv4_h: 'Web Apps & Ferramentas',
+    sv4_p: 'Ferramentas web interativas, dashboards, interfaces SaaS e utilitários desenvolvidos do zero para o seu fluxo.',
+    sv4_price: 'A partir de $950 · Sob medida',
     s4_kicker: '04 / CONTATO',
     s4_h2: 'Precisa de edições mais fortes ou uma landing page que converte?',
-    s4_p: 'Baseado no Brasil (UTC-3) com disponibilidade total no horário comercial dos EUA. Chame direto por e-mail ou Instagram — resposta rápida e escopo claro.',
+    s4_p: 'Baseado no Brasil (UTC-3) com ótimo overlap com a Costa Leste dos EUA e Europa. Chame direto por e-mail ou Instagram — resposta rápida e escopo claro.',
     copy_btn: 'Copiar',
     c_video_lbl: 'VÍDEO & MOTION GRAPHICS',
   },
